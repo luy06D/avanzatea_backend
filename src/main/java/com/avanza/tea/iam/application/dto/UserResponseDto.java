@@ -16,7 +16,7 @@ public record UserResponseDto(
                 user.getIdUser(),
                 user.getIdPerson(),
                 user.getUsername().value(),
-                user.getRol().name(),
+                user.getRole().name(),
                 user.getStatus().name()
         );
     }

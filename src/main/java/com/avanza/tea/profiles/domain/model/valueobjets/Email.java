@@ -6,10 +6,13 @@ public record Email(String value) {
             throw new IllegalArgumentException("Email cannot be null");
         }
 
-        String pattern =  "^[A-Za-z0-9._%+-]+@gmail\\\\.com$";
+        value = value.strip().toLowerCase(java.util.Locale.ROOT);
+        String pattern = "^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\\.[A-Za-z0-9-]+)+$";
         if(!value.matches(pattern)){
             throw new IllegalArgumentException("El email debe tener el formato correcto");
         }
     }
 
 }
+
+

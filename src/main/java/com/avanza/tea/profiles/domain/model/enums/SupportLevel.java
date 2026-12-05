@@ -1,8 +1,8 @@
 package com.avanza.tea.profiles.domain.model.enums;
 
-public enum LevelTea {
-    NIVEL1,
-    NIVEL2,
-    NIVEL3
+public enum SupportLevel {
+    LEVEL1,
+    LEVEL2,
+    LEVEL3
 
 }

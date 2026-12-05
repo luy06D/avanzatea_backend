@@ -19,6 +19,8 @@ public class PersonEntity {
     private String name;
     @Column(name = "lastname", nullable = false)
     private String lastname;
+    @Column(name = "documentType", nullable = false)
+    private String documentType;
     @Column(name = "identity", nullable = false, unique = true)
     private String identity;
     @Column(name = "email", nullable = true, unique = true )

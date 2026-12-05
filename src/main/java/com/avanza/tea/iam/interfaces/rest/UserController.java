@@ -1,79 +1,82 @@
 package com.avanza.tea.iam.interfaces.rest;
 
-
-import com.avanza.tea.iam.application.dto.CreateUserCommand;
+import com.avanza.tea.iam.application.commands.RegisterUserCommand;
 import com.avanza.tea.iam.application.dto.UpdateUserCommand;
 import com.avanza.tea.iam.application.dto.UserResponseDto;
-import com.avanza.tea.iam.application.usecase.*;
-
+import com.avanza.tea.iam.application.handlers.commands.InactivateUserCommandHandler;
+import com.avanza.tea.iam.application.handlers.commands.RegisterUserCommandHandler;
+import com.avanza.tea.iam.application.handlers.commands.UpdateUserCommandHandler;
+import com.avanza.tea.iam.application.handlers.queries.GetAllUsersQueryHandler;
+import com.avanza.tea.iam.application.handlers.queries.GetUserByIdQueryHandler;
+import com.avanza.tea.iam.application.queries.GetUserByIdQuery;
 import org.springframework.http.HttpStatus;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
-//indica que la clase atiente peticiones HTTP y devuelve JSON
 @RestController
-
 @RequestMapping("/api/users")
 public class UserController {
 
-    private final CreateUserUseCase createUserUseCase;
-    private  final UpdateUserUseCase updateUserUseCase;
-    private final FindUserByIdUseCase findUserByIdUseCase;
-    private final FindAllUserUseCase findAllUserUseCase;
-    private final InactiveUserUseCase inactiveUserUseCase;
+    private final RegisterUserCommandHandler registerUserCommandHandler;
+    private final GetUserByIdQueryHandler getUserByIdQueryHandler;
+    private final GetAllUsersQueryHandler getAllUsersQueryHandler;
+    private final UpdateUserCommandHandler updateUserCommandHandler;
+    private final InactivateUserCommandHandler inactivateUserCommandHandler;
 
-    public UserController(CreateUserUseCase createUserUseCase, UpdateUserUseCase updateUserUseCase, FindUserByIdUseCase findUserByIdUseCase, FindAllUserUseCase findAllUserUseCase, InactiveUserUseCase inactiveUserUseCase) {
-        this.createUserUseCase = createUserUseCase;
-        this.updateUserUseCase = updateUserUseCase;
-        this.findUserByIdUseCase = findUserByIdUseCase;
-        this.findAllUserUseCase = findAllUserUseCase;
-        this.inactiveUserUseCase = inactiveUserUseCase;
+    public UserController(RegisterUserCommandHandler registerUserCommandHandler,
+                          GetUserByIdQueryHandler getUserByIdQueryHandler,
+                          GetAllUsersQueryHandler getAllUsersQueryHandler,
+                          UpdateUserCommandHandler updateUserCommandHandler,
+                          InactivateUserCommandHandler inactivateUserCommandHandler) {
+        this.registerUserCommandHandler = registerUserCommandHandler;
+        this.getUserByIdQueryHandler = getUserByIdQueryHandler;
+        this.getAllUsersQueryHandler = getAllUsersQueryHandler;
+        this.updateUserCommandHandler = updateUserCommandHandler;
+        this.inactivateUserCommandHandler = inactivateUserCommandHandler;
     }
 
-    // POST - crear un nuevo usuario
     @PostMapping
-    public ResponseEntity<UserResponseDto> createUser(@RequestBody CreateUserCommand userCommand){
-        UserResponseDto responseDto = createUserUseCase.execute(userCommand);
+    public ResponseEntity<UserResponseDto> createUser(@RequestBody RegisterUserCommand command) {
+        UserResponseDto responseDto = registerUserCommandHandler.handle(command);
         return ResponseEntity.status(HttpStatus.CREATED).body(responseDto);
     }
 
-    // PUT - actualizar usuario
-    @PutMapping("/{iduser}")
-    public ResponseEntity<UserResponseDto> updateUser(
-            @PathVariable Long iduser,
-            @RequestBody UpdateUserCommand userCommand){
-
-        UpdateUserCommand updateUserCommand = new UpdateUserCommand(
-                iduser,
-                userCommand.idperson(),
-                userCommand.username(),
-                userCommand.role()
-        );
-
-        UserResponseDto responseDto = updateUserUseCase.execute(updateUserCommand);
-        return  ResponseEntity.ok(responseDto);
-    }
-
-    // GET byId
-    @GetMapping("/{iduser}")
-    public ResponseEntity<UserResponseDto> getUserId(@PathVariable Long iduser){
-        return ResponseEntity.ok(findUserByIdUseCase.execute(iduser));
-    }
-
-    // GET allUser
     @GetMapping
-    public  ResponseEntity<List<UserResponseDto>> getAllUsers(){
-        return  ResponseEntity.ok(findAllUserUseCase.execute());
+    public ResponseEntity<List<UserResponseDto>> getAllUsers() {
+        return ResponseEntity.ok(getAllUsersQueryHandler.handle());
     }
 
-    // DELETE user
-    @DeleteMapping("/iduser")
-    public ResponseEntity<Void> inactiveUser(@PathVariable Long iduser){
-        inactiveUserUseCase.execute(iduser);
+    @GetMapping("/{idUser}")
+    public ResponseEntity<UserResponseDto> getUserById(@PathVariable Long idUser) {
+        return ResponseEntity.of(getUserByIdQueryHandler.handle(new GetUserByIdQuery(idUser)));
+    }
+
+    @PutMapping("/{idUser}")
+    public ResponseEntity<UserResponseDto> updateUser(@PathVariable Long idUser,
+                                                      @RequestBody UpdateUserCommand command) {
+        UpdateUserCommand update = new UpdateUserCommand(
+                idUser, command.idperson(), command.username(), command.role());
+        return ResponseEntity.of(updateUserCommandHandler.handle(update));
+    }
+
+    @DeleteMapping("/{idUser}")
+    public ResponseEntity<Void> inactivateUser(@PathVariable Long idUser) {
+        if (!inactivateUserCommandHandler.handle(idUser)) {
+            return ResponseEntity.notFound().build();
+        }
         return ResponseEntity.noContent().build();
     }
 
+    @ExceptionHandler(IllegalArgumentException.class)
+    public ResponseEntity<String> invalidInput(IllegalArgumentException exception) {
+        return ResponseEntity.badRequest().body(exception.getMessage());
+    }
 
+    @ExceptionHandler(DataIntegrityViolationException.class)
+    public ResponseEntity<String> conflictingData() {
+        return ResponseEntity.status(HttpStatus.CONFLICT).body("El nombre de usuario o la persona ya está asociado a una cuenta");
+    }
 }

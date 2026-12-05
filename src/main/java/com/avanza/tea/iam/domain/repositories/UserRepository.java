@@ -11,5 +11,6 @@ public interface UserRepository {
     Optional<User> findById(Long id);
     List<User> findAll();
     Optional<User> findByUserName(UserName userName);
+    Optional<User> findByEmail(String email);
     boolean existsByUsername(UserName userName);
 }

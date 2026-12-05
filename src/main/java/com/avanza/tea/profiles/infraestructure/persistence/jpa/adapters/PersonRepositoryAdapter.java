@@ -5,11 +5,12 @@ import com.avanza.tea.profiles.domain.repositories.PersonRepository;
 import com.avanza.tea.profiles.infraestructure.persistence.jpa.entities.PersonEntity;
 import com.avanza.tea.profiles.infraestructure.persistence.jpa.mapper.PersonMapper;
 import com.avanza.tea.profiles.infraestructure.persistence.jpa.repositories.PersonJpaRepository;
+import org.springframework.stereotype.Component;
 
 import java.util.List;
 import java.util.Optional;
 
-
+@Component
 public class PersonRepositoryAdapter implements PersonRepository {
 
     private final PersonJpaRepository jpaRepository;
@@ -31,6 +32,11 @@ public class PersonRepositoryAdapter implements PersonRepository {
     @Override
     public Optional<Person> findById(Long id) {
         return jpaRepository.findById(id).map(personMapper::toDomain);
+    }
+
+    @Override
+    public boolean existsById(Long id) {
+        return jpaRepository.existsById(id);
     }
 
     @Override

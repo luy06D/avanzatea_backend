@@ -24,7 +24,7 @@ public class UserMapper {
 
         userEntity.setUsername(user.getUsername().value());
         userEntity.setPassword(user.getPassword().password());
-        userEntity.setRole(user.getRol().name());
+        userEntity.setRole(user.getRole().name());
         userEntity.setStatus(user.getStatus().name());
         return userEntity;
     }

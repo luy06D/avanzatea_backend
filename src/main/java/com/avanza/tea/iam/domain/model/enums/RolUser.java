@@ -4,5 +4,7 @@ public enum RolUser {
     ADMIN,
     TERAPEUTA,
     APODERADO,
+    RECEPCIONISTA,
+    SUPERVISOR,
     PACIENTE
 }

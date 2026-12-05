@@ -38,6 +38,10 @@ public class User {
         this.role = role;
     }
 
+    public void changePassword(Password hashedPassword) {
+        this.password = hashedPassword;
+    }
+
     // Dar de baja un usuario
     public void inactiveUser() {
         if (this.status == StateUser.INACTIVE) {
@@ -69,7 +73,7 @@ public class User {
         return password;
     }
 
-    public RolUser getRol() {
+    public RolUser getRole() {
         return role;
     }
 

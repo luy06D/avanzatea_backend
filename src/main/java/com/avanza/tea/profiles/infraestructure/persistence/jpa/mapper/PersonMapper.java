@@ -6,7 +6,11 @@ import com.avanza.tea.profiles.domain.model.valueobjets.Email;
 import com.avanza.tea.profiles.domain.model.valueobjets.Identity;
 import com.avanza.tea.profiles.domain.model.valueobjets.Phone;
 import com.avanza.tea.profiles.infraestructure.persistence.jpa.entities.PersonEntity;
+import org.springframework.stereotype.Component;
 
+import java.util.Locale;
+
+@Component
 public class PersonMapper {
 
     public PersonEntity toEntity(Person person){
@@ -15,23 +19,35 @@ public class PersonMapper {
         personEntity.setIdperson(person.getIdPerson());
         personEntity.setName(person.getName());
         personEntity.setLastname(person.getLastname());
-        personEntity.setIdentity(person.getIdentity().value());
+
+        if (person.getIdentity() != null) {
+            personEntity.setDocumentType(person.getIdentity().type().name());
+            personEntity.setIdentity(person.getIdentity().value());
+        }
+
         personEntity.setEmail(person.getEmail().value());
-        personEntity.setPhone(person.getPhone().value());
+        personEntity.setPhone(person.getPhone() == null ? null : person.getPhone().value());
 
         return personEntity;
     }
 
     public Person toDomain(PersonEntity personEntity){
-        Identity identity = new Identity(DocumentType.DNI, personEntity.getIdentity());
+
+        String storedType = personEntity.getDocumentType();
+        // Before the document_type column existed, persisted identities were read as DNI.
+        DocumentType docType = storedType == null || storedType.isBlank()
+                ? DocumentType.DNI
+                : DocumentType.valueOf(storedType.strip().toUpperCase(Locale.ROOT));
+        Identity identity = new Identity(docType, personEntity.getIdentity());
+
         return new Person(
                 personEntity.getIdperson(),
                 personEntity.getName(),
                 personEntity.getLastname(),
+                docType,
                 identity,
                 new Email(personEntity.getEmail()),
-                new Phone(personEntity.getPhone())
-
+                personEntity.getPhone() == null ? null : new Phone(personEntity.getPhone())
         );
     }
 

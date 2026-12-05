@@ -9,6 +9,7 @@ public interface UserJpaRepository extends JpaRepository<UserEntity, Long> {
     // se define operacion que no estan en UserRepository de domain
 
     Optional<UserEntity> findByUsername(String username);
+    Optional<UserEntity> findByPerson_EmailIgnoreCase(String email);
     boolean existsByUsername(String name);
 
 }
