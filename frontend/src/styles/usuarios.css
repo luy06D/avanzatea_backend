@@ -1,0 +1,279 @@
+/* Componentes exclusivos del módulo Usuarios */
+.users-page .btn-primary {
+    --bs-btn-bg: var(--primary-purple);
+    --bs-btn-border-color: var(--primary-purple);
+    --bs-btn-hover-bg: var(--primary-purple-dark);
+    --bs-btn-hover-border-color: var(--primary-purple-dark);
+    --bs-btn-active-bg: var(--primary-purple-dark);
+    --bs-btn-active-border-color: var(--primary-purple-dark);
+    border-radius: 9px;
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+
+.users-page .card {
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: none !important;
+}
+
+.users-page .card-header {
+    padding: 16px 20px;
+    border-color: var(--border);
+}
+
+.users-page .btn-outline-primary {
+    --bs-btn-color: var(--primary-purple);
+    --bs-btn-border-color: #d8d5ff;
+    --bs-btn-hover-bg: var(--primary-purple);
+    --bs-btn-hover-border-color: var(--primary-purple);
+}
+
+.users-page .btn-outline-secondary {
+    --bs-btn-color: var(--muted-text);
+    --bs-btn-border-color: var(--border);
+    --bs-btn-hover-bg: #f8f7ff;
+    --bs-btn-hover-border-color: #d8d5ff;
+    --bs-btn-hover-color: var(--primary-purple);
+}
+
+.users-page .form-label,
+.users-page .form-control,
+.users-page .form-select,
+.users-page .input-group-text {
+    font-size: 0.76rem;
+}
+
+.users-page .form-control,
+.users-page .form-select,
+.users-page .input-group-text {
+    min-height: 40px;
+    border-color: var(--border);
+}
+
+.users-page .form-control:focus,
+.users-page .form-select:focus {
+    border-color: #b9b5ff;
+    box-shadow: 0 0 0 0.2rem rgba(108, 99, 255, 0.12);
+}
+
+.users-page .table {
+    margin: 0;
+    color: var(--dark-text);
+    font-size: 0.76rem;
+}
+
+.users-page .table > :not(caption) > * > * {
+    padding: 15px 16px;
+    border-color: #f0f2f5;
+}
+
+.users-page .table thead th {
+    color: var(--muted-text);
+    background: #fafbfc;
+    font-size: 0.65rem;
+    font-weight: 800;
+    letter-spacing: 0.35px;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.users-page .table-hover > tbody > tr:hover > * {
+    --bs-table-bg-state: #faf9ff;
+}
+
+.avatar-circle {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 11px;
+    background: #eeecff;
+    color: var(--primary-purple);
+    font-size: 0.68rem;
+    font-weight: 800;
+}
+
+.avatar-circle-lg {
+    width: 58px;
+    height: 58px;
+    font-size: 1.1rem;
+    border-radius: 15px;
+}
+
+.users-page .badge {
+    padding: 5px 8px;
+    border-radius: 20px;
+    font-size: 0.62rem;
+    font-weight: 700;
+}
+
+.badge-rol-admin { color: #655fc4; background: #eeecff; }
+.badge-rol-terapeuta { color: #347a7d; background: #e6f5f5; }
+.badge-rol-recepcion { color: #b7791f; background: #fff2df; }
+.badge-rol-supervisor { color: #2f6fb0; background: #e7f1fc; }
+
+.users-page .card-footer {
+    padding: 13px 20px;
+    border-color: var(--border);
+    font-size: 0.72rem;
+}
+
+.users-page .page-link {
+    color: var(--primary-purple);
+    border-color: var(--border);
+    font-size: 0.7rem;
+}
+
+.users-page .page-item.active .page-link {
+    background: var(--primary-purple);
+    border-color: var(--primary-purple);
+}
+
+/* Detalle de usuario (modal ver) */
+.detail-label {
+    color: var(--muted-text);
+    font-size: 0.62rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    margin-bottom: 3px;
+}
+
+.detail-value {
+    color: var(--dark-text);
+    font-size: 0.82rem;
+    font-weight: 600;
+}
+
+/* Icono de confirmación de eliminación (reutilizado en configuración) */
+.delete-icon {
+    width: 56px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #fef2f2;
+    color: #e11d48;
+    font-size: 1.35rem;
+}
+
+/* Modales */
+#modalUsuario .modal-content,
+#modalVerUsuario .modal-content,
+#modalEliminarUsuario .modal-content {
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 24px 60px rgba(15, 23, 42, 0.16);
+}
+
+#modalUsuario .modal-header,
+#modalVerUsuario .modal-header {
+    padding: 19px 24px;
+    border-bottom: 1px solid var(--border);
+    background: #faf9ff;
+}
+
+#modalUsuario .modal-title,
+#modalVerUsuario .modal-title {
+    color: var(--dark-text);
+    font-size: 0.95rem;
+    font-weight: 800;
+}
+
+#modalUsuario .modal-title i,
+#modalVerUsuario .modal-title i {
+    color: var(--primary-purple);
+}
+
+#modalUsuario .btn-close,
+#modalVerUsuario .btn-close {
+    width: 0.75rem;
+    height: 0.75rem;
+    opacity: 0.55;
+}
+
+#modalUsuario .modal-body,
+#modalVerUsuario .modal-body {
+    padding: 24px;
+}
+
+#modalUsuario h6.text-primary {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 2px;
+    color: var(--primary-purple) !important;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.45px;
+    text-transform: uppercase;
+}
+
+#modalUsuario h6.text-primary::before {
+    width: 7px;
+    height: 7px;
+    content: '';
+    border-radius: 50%;
+    background: var(--primary-purple);
+}
+
+#modalUsuario .form-label {
+    margin-bottom: 6px;
+    color: var(--muted-text);
+    font-size: 0.7rem;
+    font-weight: 700;
+}
+
+#modalUsuario .form-control,
+#modalUsuario .form-select {
+    min-height: 42px;
+    border-color: var(--border);
+    border-radius: 9px;
+    color: var(--dark-text);
+    font-size: 0.78rem;
+}
+
+#modalUsuario .form-control::placeholder { color: #a6b0bf; }
+
+#modalUsuario .form-control:focus,
+#modalUsuario .form-select:focus {
+    border-color: #b9b5ff;
+    box-shadow: 0 0 0 0.2rem rgba(108, 99, 255, 0.12);
+}
+
+#modalUsuario .modal-footer,
+#modalVerUsuario .modal-footer {
+    padding: 16px 24px;
+    border-top: 1px solid var(--border);
+    background: #fafbfc;
+}
+
+#modalUsuario .btn,
+#modalVerUsuario .btn,
+#modalEliminarUsuario .btn {
+    border-radius: 9px;
+    font-size: 0.76rem;
+    font-weight: 700;
+}
+
+#modalUsuario .btn-primary {
+    --bs-btn-bg: var(--primary-purple);
+    --bs-btn-border-color: var(--primary-purple);
+    --bs-btn-hover-bg: var(--primary-purple-dark);
+    --bs-btn-hover-border-color: var(--primary-purple-dark);
+}
+
+#modalUsuario .btn-outline-secondary,
+#modalVerUsuario .btn-outline-secondary,
+#modalEliminarUsuario .btn-outline-secondary {
+    --bs-btn-color: var(--muted-text);
+    --bs-btn-border-color: var(--border);
+    --bs-btn-hover-color: var(--primary-purple);
+    --bs-btn-hover-bg: #f8f7ff;
+    --bs-btn-hover-border-color: #d8d5ff;
+}

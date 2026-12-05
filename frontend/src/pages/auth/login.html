@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="../../styles/pages/login.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+
+<body>
+    <main>
+        <div class="container-fluid min-vh-100 p-0">
+            <div class="row g-0 min-vh-100">
+
+                <div class="panel-i col-lg-5 d-none d-lg-flex flex-column justify-content-between p-5 text-white">
+                    <div>
+                        
+                        <div class="d-flex align-items-center gap-2 mb-5">
+                            <span class="fs-4 fw-bold">AvanzaTEA</span>
+                        </div>
+
+                        <h1 class="display-6 fw-bold mb-4">Impulsando el desarrollo y bienestar en cada paso</h1>
+                        <p class="text-white-50 mb-5">
+                            Herramientas especializadas y seguimiento integral diseñados para acompañar terapias, fortalecer la comunicación y potenciar el aprendizaje continuo.
+                        </p>
+
+                        <ul class="list-unstyled d-flex flex-column gap-3">
+                            <li class="d-flex align-items-center gap-2">
+                                <i class="bi bi-check2-circle"></i> Registro y monitoreo de avances en tiempo real
+                            </li>
+                            <li class="d-flex align-items-center gap-2">
+                                <i class="bi bi-check2-circle"></i> Coordinación fluida entre especialistas y familias
+                            </li>
+                            <li class="d-flex align-items-center gap-2">
+                                <i class="bi bi-check2-circle"></i> Reportes detallados y planes de apoyo personalizados
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="col-lg-7 d-flex align-items-center justify-content-center bg-light p-4">
+                    <div class="card shadow-sm border-0 p-4 p-md-5 rounded-4" style="max-width: 480px; width: 100%;">
+
+                        <div class="text-center mb-4">
+                            <h2 class="fw-bold mb-1">Bienvenido!</h2>
+                            <p class="text-muted small">Ingresa tus credenciales para Iniciar Sesión</p>
+                        </div>
+
+                       <form id="loginForm">
+                            <div id="authMessage" role="status" hidden></div>
+                            <div class="mb-3">
+                                <label class="form-label small fw-semibold">Email</label>
+                                <input type="email" name="email" autocomplete="username" class="form-control" placeholder="name@example.com" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <div class="d-flex justify-content-between align-items-center mb-1">
+                                    <label class="form-label small fw-semibold mb-0">Password</label>
+                                </div>
+                                <input type="password" name="password" autocomplete="current-password" class="form-control" placeholder="Ingresa tu contraseña" required>
+                            </div>
+
+                            <div class="form-check mb-3">
+                                <input class="form-check-input" type="checkbox" id="rememberMe">
+                                <label class="form-check-label small text-muted" for="rememberMe">Ver password</label>
+                            </div>
+
+                            <button type="submit" class="btn w-100 text-white py-2 mb-4 btn-iniciar" id="btn-iniciar"
+                                >Iniciar</button>
+
+        
+                            <div class="position-relative text-center my-4">
+                                <hr class="text-muted">
+                                <span
+                                    class="position-absolute top-50 start-50 translate-middle bg-white px-2 small text-muted">o continuemos con</span>
+                            </div>
+
+                       
+                            <div class="text-center small text-muted">
+                                No tienes cuenta <a href="create-account.html" class="text-decoration-none"
+                                    style="color: #5c56df;">Create una cuenta</a>
+                            </div>
+                        </form>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+</body>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous">
+    </script>
+
+<script type="module" src="../../scripts/auth/login.js"></script> 
+
+</html>

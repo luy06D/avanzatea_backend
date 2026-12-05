@@ -1,0 +1,324 @@
+<div class="activity-page">
+<div class="welcome-section ">
+    <div>
+        <p class="welcome-label">
+            GESTIÓN TERAPÉUTICA
+        </p>
+        <h1>Actividades</h1>
+        <p>
+            Bloque de actividades terapéuticas para el paciente, que se pueden organizar en rutinas y secuencias visuales.
+        </p>
+
+    </div>
+    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalActividad">
+     <i class="fa-solid fa-plus me-1"></i>Nueva actividad
+    </button>
+
+</div>
+
+<div class="flex-grow-1">
+    <div class="container-fluid p-4">
+      <!-- Tarjetas resumen -->
+      <div class="row g-3 mb-4">
+        <div class="col-6 col-md-3">
+          <div class="card card-stat blue shadow-sm h-100">
+            <div class="card-body">
+              <div class="text-muted small">Actividades en el banco</div>
+              <div class="fs-3 fw-bold">56</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="card card-stat green shadow-sm h-100">
+            <div class="card-body">
+              <div class="text-muted small">Usadas en rutinas activas</div>
+              <div class="fs-3 fw-bold">39</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="card card-stat yellow shadow-sm h-100">
+            <div class="card-body">
+              <div class="text-muted small">Sin usar en ninguna rutina</div>
+              <div class="fs-3 fw-bold">17</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="card card-stat purple shadow-sm h-100">
+            <div class="card-body">
+              <div class="text-muted small">Creadas este mes</div>
+              <div class="fs-3 fw-bold">8</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filtros -->
+      <div class="card shadow-sm mb-3">
+        <div class="card-body">
+          <div class="row g-2 align-items-end">
+            <div class="col-12 col-md-5">
+              <label class="form-label small mb-1">Buscar actividad</label>
+              <div class="input-group">
+                <span class="input-group-text bg-white"><i class="fa-solid fa-magnifying-glass"></i></span>
+                <input type="text" class="form-control" placeholder="Ej. Cepillarse dientes, desayunar...">
+              </div>
+            </div>
+            <div class="col-6 col-md-3">
+              <label class="form-label small mb-1">Categoría</label>
+              <select class="form-select">
+                <option selected>Todas</option>
+                <option>Higiene personal</option>
+                <option>Alimentación</option>
+                <option>Escolar</option>
+                <option>Sensorial</option>
+                <option>Social / juego</option>
+                <option>Transición</option>
+              </select>
+            </div>
+            <div class="col-6 col-md-3">
+              <label class="form-label small mb-1">Duración</label>
+              <select class="form-select">
+                <option selected>Cualquiera</option>
+                <option>Menos de 5 min</option>
+                <option>5 - 15 min</option>
+                <option>Más de 15 min</option>
+              </select>
+            </div>
+            <div class="col-12 col-md-1 d-grid">
+              <button class="btn btn-outline-secondary"><i class="fa-solid fa-filter"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Listado de actividades -->
+      <div class="row g-3">
+
+        <div class="col-md-6 col-xl-4">
+          <div class="card activity-card shadow-sm h-100" data-bs-toggle="modal" data-bs-target="#modalVerActividad">
+            <div class="card-body d-flex gap-3">
+              <div class="pictograma-box">🦷</div>
+              <div class="flex-grow-1">
+                <h6 class="mb-1">Cepillarse los dientes</h6>
+                <p class="text-muted small mb-2">Higiene bucal después de las comidas principales.</p>
+                <div class="d-flex justify-content-between align-items-center">
+                  <span class="badge badge-categoria">Higiene personal</span>
+                  <span class="small text-muted"><i class="fa-solid fa-clock me-1"></i>5 min</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-xl-4">
+          <div class="card activity-card shadow-sm h-100" data-bs-toggle="modal" data-bs-target="#modalVerActividad">
+            <div class="card-body d-flex gap-3">
+              <div class="pictograma-box">🍽️</div>
+              <div class="flex-grow-1">
+                <h6 class="mb-1">Desayunar</h6>
+                <p class="text-muted small mb-2">Sentarse a la mesa y comer de forma tranquila.</p>
+                <div class="d-flex justify-content-between align-items-center">
+                  <span class="badge badge-categoria">Alimentación</span>
+                  <span class="small text-muted"><i class="fa-solid fa-clock me-1"></i>15 min</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-xl-4">
+          <div class="card activity-card shadow-sm h-100" data-bs-toggle="modal" data-bs-target="#modalVerActividad">
+            <div class="card-body d-flex gap-3">
+              <div class="pictograma-box">👕</div>
+              <div class="flex-grow-1">
+                <h6 class="mb-1">Vestirse</h6>
+                <p class="text-muted small mb-2">Ponerse la ropa del día de forma independiente.</p>
+                <div class="d-flex justify-content-between align-items-center">
+                  <span class="badge badge-categoria">Higiene personal</span>
+                  <span class="small text-muted"><i class="fa-solid fa-clock me-1"></i>10 min</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-xl-4">
+          <div class="card activity-card shadow-sm h-100" data-bs-toggle="modal" data-bs-target="#modalVerActividad">
+            <div class="card-body d-flex gap-3">
+              <div class="pictograma-box">🎒</div>
+              <div class="flex-grow-1">
+                <h6 class="mb-1">Preparar mochila</h6>
+                <p class="text-muted small mb-2">Revisar y guardar los materiales del colegio.</p>
+                <div class="d-flex justify-content-between align-items-center">
+                  <span class="badge badge-categoria">Escolar</span>
+                  <span class="small text-muted"><i class="fa-solid fa-clock me-1"></i>5 min</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-xl-4">
+          <div class="card activity-card shadow-sm h-100" data-bs-toggle="modal" data-bs-target="#modalVerActividad">
+            <div class="card-body d-flex gap-3">
+              <div class="pictograma-box">🤲</div>
+              <div class="flex-grow-1">
+                <h6 class="mb-1">Caja de texturas</h6>
+                <p class="text-muted small mb-2">Exploración sensorial con materiales variados.</p>
+                <div class="d-flex justify-content-between align-items-center">
+                  <span class="badge badge-categoria">Sensorial</span>
+                  <span class="small text-muted"><i class="fa-solid fa-clock me-1"></i>10 min</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-xl-4">
+          <div class="card activity-card shadow-sm h-100" data-bs-toggle="modal" data-bs-target="#modalVerActividad">
+            <div class="card-body d-flex gap-3">
+              <div class="pictograma-box">🚪</div>
+              <div class="flex-grow-1">
+                <h6 class="mb-1">Salir al colegio</h6>
+                <p class="text-muted small mb-2">Transición de la casa hacia la salida, con aviso previo.</p>
+                <div class="d-flex justify-content-between align-items-center">
+                  <span class="badge badge-categoria">Transición</span>
+                  <span class="small text-muted"><i class="fa-solid fa-clock me-1"></i>5 min</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- <div class="col-md-6 col-xl-4">
+          <div class="card activity-card shadow-sm h-100 d-flex align-items-center justify-content-center text-center p-4" data-bs-toggle="modal" data-bs-target="#modalActividad" style="border:2px dashed #ced4da; background:transparent;">
+            <div>
+              <i class="fa-solid fa-circle-plus fs-2 text-primary mb-2"></i>
+              <div class="text-muted">Crear nueva actividad</div>
+            </div>
+          </div>
+        </div> -->
+
+      </div>
+      
+    </div>
+  </div>
+</div>
+
+
+  <!-- Modal NUEVA ACTIVIDAD -->
+<div class="modal fade" id="modalActividad" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title"><i class="fa-solid fa-puzzle-piece me-2"></i>Nueva actividad</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <form>
+          <div class="row g-3 mb-4">
+            <div class="col-md-8">
+              <label class="form-label">Nombre de la actividad</label>
+              <input type="text" class="form-control" placeholder="Ej. Cepillarse los dientes">
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Duración estimada</label>
+              <div class="input-group">
+                <input type="number" class="form-control" value="5">
+                <span class="input-group-text">min</span>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Categoría</label>
+              <select class="form-select">
+                <option>Higiene personal</option>
+                <option>Alimentación</option>
+                <option>Escolar</option>
+                <option>Sensorial</option>
+                <option>Social / juego</option>
+                <option>Transición</option>
+                <option>Sueño</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Horario sugerido (opcional)</label>
+              <input type="time" class="form-control">
+            </div>
+            <div class="col-12">
+              <label class="form-label">Descripción</label>
+              <textarea class="form-control" rows="2" placeholder="Breve descripción de en qué consiste la actividad"></textarea>
+            </div>
+          </div>
+
+          <h6 class="text-primary mb-3">Pictograma</h6>
+          <p class="text-muted small">Selecciona un pictograma de la biblioteca para representar esta actividad de forma visual.</p>
+          <div class="d-flex flex-wrap gap-2 mb-2">
+            <div class="pictograma-picker selected">🦷</div>
+            <div class="pictograma-picker">🛏️</div>
+            <div class="pictograma-picker">👕</div>
+            <div class="pictograma-picker">🍽️</div>
+            <div class="pictograma-picker">🎒</div>
+            <div class="pictograma-picker">🚿</div>
+            <div class="pictograma-picker">🤲</div>
+            <div class="pictograma-picker">🚪</div>
+            <div class="pictograma-picker">📚</div>
+            <div class="pictograma-picker">🎨</div>
+            <div class="pictograma-picker">⭐</div>
+            <div class="pictograma-picker text-muted"><i class="fa-solid fa-ellipsis"></i></div>
+          </div>
+          <a href="#" class="small">Ver toda la biblioteca de pictogramas →</a>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+        <button type="button" class="btn btn-primary"><i class="fa-solid fa-floppy-disk me-1"></i> Guardar actividad</button>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- Modal: Ver Actividad -->
+<div class="modal fade" id="modalVerActividad" tabindex="-1">
+  <div class="modal-dialog modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title"><i class="fa-solid fa-puzzle-piece me-2"></i>Detalle de actividad</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="d-flex align-items-center gap-3 mb-3">
+          <div class="pictograma-box" style="width:72px;height:72px;font-size:36px;">🦷</div>
+          <div>
+            <h5 class="mb-0">Cepillarse los dientes</h5>
+            <span class="badge badge-categoria mt-1">Higiene personal</span>
+            <span class="small text-muted ms-2"><i class="fa-solid fa-clock me-1"></i>5 min</span>
+          </div>
+        </div>
+        <p class="text-muted">Higiene bucal después de las comidas principales, con supervisión según el nivel de apoyo del paciente.</p>
+
+        <h6 class="text-primary mb-2">Usada en estas rutinas</h6>
+        <ul class="list-group">
+          <li class="list-group-item d-flex justify-content-between align-items-center">
+            <span>Rutina de la mañana <span class="text-muted small">· Santiago López</span></span>
+            <span class="badge bg-light text-dark border">6:35 a.m.</span>
+          </li>
+          <li class="list-group-item d-flex justify-content-between align-items-center">
+            <span>Higiene personal - noche <span class="text-muted small">· Camila Torres</span></span>
+            <span class="badge bg-light text-dark border">8:10 p.m.</span>
+          </li>
+          <li class="list-group-item d-flex justify-content-between align-items-center">
+            <span>Rutina de la mañana <span class="text-muted small">· Valentina Rojas</span></span>
+            <span class="badge bg-light text-dark border">7:00 a.m.</span>
+          </li>
+        </ul>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cerrar</button>
+        <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalActividad"><i class="fa-solid fa-pen me-1"></i> Editar</button>
+      </div>
+    </div>
+  </div>
+</div>

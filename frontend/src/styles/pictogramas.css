@@ -1,0 +1,324 @@
+/* Categorías y cuadrícula del módulo Pictogramas */
+
+.pictograms-page .btn-primary {
+    --bs-btn-bg: var(--primary-purple);
+    --bs-btn-border-color: var(--primary-purple);
+    --bs-btn-hover-bg: var(--primary-purple-dark);
+    --bs-btn-hover-border-color: var(--primary-purple-dark);
+    border-radius: 9px;
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+
+.pictograms-page .categoria-pill {
+    flex: 0 0 auto;
+    padding: 8px 13px;
+    border: 1px solid var(--border);
+    border-radius: 50px;
+    background: #fff;
+    color: var(--muted-text);
+    cursor: pointer;
+    font-size: 0.68rem;
+    font-weight: 700;
+    line-height: 1.25;
+    white-space: nowrap;
+    transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.pictograms-page .categoria-pill:hover {
+    border-color: #d8d5ff;
+    background: #faf9ff;
+    color: var(--primary-purple);
+    transform: translateY(-1px);
+}
+
+.pictograms-page .categoria-pill.active {
+    border-color: var(--primary-purple);
+    background: var(--primary-purple);
+    color: #fff;
+    box-shadow: 0 5px 12px rgba(108, 99, 255, 0.18);
+}
+
+.pictograms-page .overflow-auto {
+    scrollbar-width: thin;
+    scrollbar-color: #d8d5ff transparent;
+}
+
+.pictograms-page .pictograma-card {
+    position: relative;
+    min-height: 132px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 16px 10px 13px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: #fff;
+    cursor: pointer;
+    text-align: center;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.pictograms-page .pictograma-card:hover {
+    transform: translateY(-3px);
+    border-color: #d8d5ff;
+    background: #fdfdff;
+    box-shadow: 0 12px 24px rgba(15, 23, 42, 0.09);
+}
+
+.pictograms-page .pictograma-card .emoji {
+    width: 58px;
+    height: 58px;
+    display: grid;
+    place-items: center;
+    border: 1px solid #e5e2ff;
+    border-radius: 17px;
+    background: #f4f3ff;
+    font-size: 1.85rem;
+    line-height: 1;
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.pictograms-page .pictograma-card:hover .emoji {
+    background: #eeecff;
+    transform: scale(1.06);
+}
+
+.pictograms-page .pictograma-card .nombre {
+    width: 100%;
+    overflow: hidden;
+    color: var(--dark-text);
+    font-size: 0.66rem;
+    font-weight: 700;
+    line-height: 1.35;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.pictograms-page .badge-usos {
+    position: absolute;
+    top: 9px;
+    right: 9px;
+    min-width: 20px;
+    padding: 4px 6px;
+    border: 1px solid #d8d5ff;
+    border-radius: 20px;
+    background: #eeecff !important;
+    color: var(--primary-purple);
+    font-size: 0.57rem;
+    font-weight: 800;
+}
+
+/* Modales del módulo Pictogramas */
+#modalPictograma .modal-content,
+#modalVerPictograma .modal-content {
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 24px 60px rgba(15, 23, 42, 0.16);
+}
+
+#modalPictograma .modal-header,
+#modalVerPictograma .modal-header {
+    padding: 19px 24px;
+    border-bottom: 1px solid var(--border);
+    background: #faf9ff;
+}
+
+#modalPictograma .modal-title,
+#modalVerPictograma .modal-title {
+    color: var(--dark-text);
+    font-size: 0.95rem;
+    font-weight: 800;
+}
+
+#modalVerPictograma .modal-title i { color: var(--primary-purple); }
+
+#modalPictograma .btn-close,
+#modalVerPictograma .btn-close {
+    width: 0.75rem;
+    height: 0.75rem;
+    opacity: 0.55;
+}
+
+#modalPictograma .modal-body,
+#modalVerPictograma .modal-body { padding: 24px; }
+
+#modalPictograma .form-label {
+    margin-bottom: 6px;
+    color: var(--muted-text);
+    font-size: 0.7rem;
+    font-weight: 700;
+}
+
+#modalPictograma .form-control,
+#modalPictograma .form-select {
+    min-height: 42px;
+    border-color: var(--border);
+    border-radius: 9px;
+    color: var(--dark-text);
+    font-size: 0.78rem;
+}
+
+#modalPictograma .form-control:focus,
+#modalPictograma .form-select:focus {
+    border-color: #b9b5ff;
+    box-shadow: 0 0 0 0.2rem rgba(108, 99, 255, 0.12);
+}
+
+#modalPictograma .pictograma-box-lg,
+#modalVerPictograma .pictograma-box-lg {
+    width: 92px;
+    height: 92px;
+    display: grid;
+    place-items: center;
+    margin-right: auto;
+    margin-left: auto;
+    border: 1px solid #e5e2ff;
+    border-radius: 24px;
+    background: #f4f3ff;
+    font-size: 3rem;
+    line-height: 1;
+}
+
+#modalPictograma small.text-muted {
+    color: var(--muted-text) !important;
+    font-size: 0.65rem;
+}
+
+#modalVerPictograma .modal-body > h5 {
+    margin-bottom: 7px;
+    color: var(--dark-text);
+    font-size: 0.92rem;
+    font-weight: 800;
+}
+
+#modalVerPictograma .modal-body > .badge,
+#modalVerPictograma .list-group-item .badge {
+    border-color: #e2dfff !important;
+    background: #f4f3ff !important;
+    color: var(--primary-purple) !important;
+    font-size: 0.63rem;
+    font-weight: 700;
+}
+
+#modalVerPictograma h6.text-primary {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--primary-purple) !important;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.45px;
+    text-transform: uppercase;
+}
+
+#modalVerPictograma h6.text-primary::before {
+    width: 7px;
+    height: 7px;
+    flex-shrink: 0;
+    content: '';
+    border-radius: 50%;
+    background: var(--primary-purple);
+}
+
+#modalVerPictograma .list-group {
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+}
+
+#modalVerPictograma .list-group-item {
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    border-color: var(--border);
+    color: var(--dark-text);
+    font-size: 0.72rem;
+    font-weight: 600;
+}
+
+#modalPictograma .modal-footer,
+#modalVerPictograma .modal-footer {
+    padding: 16px 24px;
+    border-top: 1px solid var(--border);
+    background: #fafbfc;
+}
+
+#modalPictograma .btn,
+#modalVerPictograma .btn {
+    border-radius: 9px;
+    font-size: 0.76rem;
+    font-weight: 700;
+}
+
+#modalPictograma .btn-primary,
+#modalVerPictograma .btn-primary {
+    --bs-btn-bg: var(--primary-purple);
+    --bs-btn-border-color: var(--primary-purple);
+    --bs-btn-hover-bg: var(--primary-purple-dark);
+    --bs-btn-hover-border-color: var(--primary-purple-dark);
+}
+
+#modalPictograma .btn-outline-primary {
+    --bs-btn-color: var(--primary-purple);
+    --bs-btn-border-color: #d8d5ff;
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: var(--primary-purple);
+    --bs-btn-hover-border-color: var(--primary-purple);
+}
+
+#modalPictograma .btn-outline-secondary,
+#modalVerPictograma .btn-outline-secondary {
+    --bs-btn-color: var(--muted-text);
+    --bs-btn-border-color: var(--border);
+    --bs-btn-hover-color: var(--primary-purple);
+    --bs-btn-hover-bg: #f8f7ff;
+    --bs-btn-hover-border-color: #d8d5ff;
+}
+
+#modalVerPictograma .btn-outline-danger {
+    --bs-btn-color: #c84d61;
+    --bs-btn-border-color: #f0cbd1;
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: #c84d61;
+    --bs-btn-hover-border-color: #c84d61;
+}
+
+@media (max-width: 575.98px) {
+    .pictograms-page .categoria-pill {
+        padding: 7px 11px;
+        font-size: 0.64rem;
+    }
+
+    .pictograms-page .pictograma-card {
+        min-height: 118px;
+        padding: 13px 7px 11px;
+    }
+
+    .pictograms-page .pictograma-card .emoji {
+        width: 50px;
+        height: 50px;
+        border-radius: 15px;
+        font-size: 1.55rem;
+    }
+
+    #modalPictograma .modal-header,
+    #modalVerPictograma .modal-header,
+    #modalPictograma .modal-body,
+    #modalVerPictograma .modal-body,
+    #modalPictograma .modal-footer,
+    #modalVerPictograma .modal-footer {
+        padding-right: 18px;
+        padding-left: 18px;
+    }
+
+    #modalPictograma .modal-footer,
+    #modalVerPictograma .modal-footer { gap: 8px; }
+
+    #modalVerPictograma .modal-footer .me-auto { margin-right: 0 !important; }
+}

@@ -1,0 +1,245 @@
+/* Componentes exclusivos del módulo Configuración */
+.settings-page .card {
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: none !important;
+}
+
+.settings-page .card-body {
+    padding: 22px;
+}
+
+.settings-page .card-footer {
+    padding: 14px 22px;
+    border-color: var(--border);
+}
+
+.settings-page .border-danger-subtle {
+    border-color: #fbd5db !important;
+}
+
+.settings-section-title {
+    margin-bottom: 4px;
+    color: var(--dark-text);
+    font-size: 0.85rem;
+    font-weight: 800;
+}
+
+.text-danger-emphasis {
+    color: #e11d48 !important;
+}
+
+/* Navegación lateral */
+.settings-nav-card {
+    position: sticky;
+    top: 100px;
+}
+
+.settings-nav {
+    gap: 4px;
+}
+
+.settings-nav-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 12px 14px;
+    border: 0;
+    background: transparent;
+    border-radius: 10px;
+    color: #64748b;
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-align: left;
+    transition: all 0.2s ease;
+}
+
+.settings-nav-item i {
+    width: 18px;
+    text-align: center;
+    font-size: 0.95rem;
+}
+
+.settings-nav-item:hover {
+    background: #f3f2ff;
+    color: var(--primary-purple);
+}
+
+.settings-nav-item.active {
+    background: #eeecff;
+    color: var(--primary-purple);
+    font-weight: 700;
+}
+
+/* Formularios */
+.settings-page .form-label,
+.settings-page .form-control,
+.settings-page .form-select {
+    font-size: 0.78rem;
+}
+
+.settings-page .form-label {
+    color: var(--muted-text);
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.settings-page .form-control,
+.settings-page .form-select {
+    min-height: 42px;
+    border-color: var(--border);
+    border-radius: 9px;
+}
+
+.settings-page .form-control:focus,
+.settings-page .form-select:focus {
+    border-color: #b9b5ff;
+    box-shadow: 0 0 0 0.2rem rgba(108, 99, 255, 0.12);
+}
+
+.settings-page .btn {
+    border-radius: 9px;
+    font-size: 0.76rem;
+    font-weight: 700;
+}
+
+.settings-page .btn-primary {
+    --bs-btn-bg: var(--primary-purple);
+    --bs-btn-border-color: var(--primary-purple);
+    --bs-btn-hover-bg: var(--primary-purple-dark);
+    --bs-btn-hover-border-color: var(--primary-purple-dark);
+}
+
+.settings-page .btn-outline-secondary {
+    --bs-btn-color: var(--muted-text);
+    --bs-btn-border-color: var(--border);
+    --bs-btn-hover-bg: #f8f7ff;
+    --bs-btn-hover-border-color: #d8d5ff;
+    --bs-btn-hover-color: var(--primary-purple);
+}
+
+.settings-page .btn-outline-danger {
+    border-radius: 9px;
+}
+
+/* Filas de toggle (switch) */
+.settings-toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 14px 0;
+    border-bottom: 1px solid #f0f2f5;
+}
+
+.settings-toggle-row:last-child,
+.settings-toggle-row.border-0 {
+    border-bottom: 0;
+}
+
+.settings-page .form-check.form-switch .form-check-input {
+    width: 2.4em;
+    height: 1.3em;
+    cursor: pointer;
+}
+
+.settings-page .form-check.form-switch .form-check-input:checked {
+    background-color: var(--primary-purple);
+    border-color: var(--primary-purple);
+}
+
+.settings-page .form-check.form-switch .form-check-input:focus {
+    box-shadow: 0 0 0 0.2rem rgba(108, 99, 255, 0.12);
+    border-color: #b9b5ff;
+}
+
+/* Selector de tema */
+.theme-option {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+}
+
+.theme-option input {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.theme-option span {
+    color: var(--muted-text);
+    font-size: 0.72rem;
+    font-weight: 700;
+}
+
+.theme-preview {
+    width: 100%;
+    height: 64px;
+    border-radius: 12px;
+    border: 2px solid var(--border);
+    transition: all 0.2s ease;
+}
+
+.theme-option input:checked + .theme-preview {
+    border-color: var(--primary-purple);
+    box-shadow: 0 0 0 3px rgba(108, 99, 255, 0.15);
+}
+
+.theme-option input:checked ~ span {
+    color: var(--primary-purple);
+}
+
+.theme-light {
+    background: linear-gradient(135deg, #ffffff 55%, #eeecff 55%);
+}
+
+.theme-dark {
+    background: linear-gradient(135deg, #1b2534 55%, #334155 55%);
+}
+
+.theme-auto {
+    background: linear-gradient(135deg, #ffffff 50%, #1b2534 50%);
+}
+
+/* Toast de confirmación */
+.settings-toast {
+    position: fixed;
+    bottom: 28px;
+    right: 28px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 18px;
+    background: #1b2534;
+    color: #ffffff;
+    border-radius: 12px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    box-shadow: 0 18px 40px rgba(15, 23, 42, 0.25);
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(12px);
+    transition: all 0.25s ease;
+    z-index: 2000;
+}
+
+.settings-toast.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.settings-toast i {
+    color: #4ade80;
+    font-size: 1rem;
+}
+
+@media (max-width: 991px) {
+    .settings-nav-card {
+        position: static;
+    }
+}

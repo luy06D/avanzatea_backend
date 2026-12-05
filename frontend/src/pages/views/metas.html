@@ -1,0 +1,307 @@
+<div class="metas-page">
+<div class="welcome-section ">
+    <div>
+        <p class="welcome-label">
+            GESTIÓN TERAPEUTICA
+        </p>
+        <h1>Metas terapéuticas</h1>
+        <p>
+            Objetivos individuales por paciente, con seguimiento de avance en el tiempo.
+        </p>
+
+    </div>
+    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalMeta">
+     <i class="fa-solid fa-plus me-1"></i> Nueva meta
+    </button>
+    
+
+</div>
+  
+  <div class="flex-grow-1">
+    <div class="container-fluid p-4">    
+
+      <!-- Tarjetas resumen -->
+      <div class="row g-3 mb-4">
+        <div class="col-6 col-md-3">
+          <div class="card card-stat blue shadow-sm h-100">
+            <div class="card-body">
+              <div class="text-muted small">Metas activas</div>
+              <div class="fs-3 fw-bold">23</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="card card-stat green shadow-sm h-100">
+            <div class="card-body">
+              <div class="text-muted small">Cumplidas este mes</div>
+              <div class="fs-3 fw-bold">5</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="card card-stat yellow shadow-sm h-100">
+            <div class="card-body">
+              <div class="text-muted small">Próximas a vencer</div>
+              <div class="fs-3 fw-bold">4</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="card card-stat red shadow-sm h-100">
+            <div class="card-body">
+              <div class="text-muted small">Sin avance reciente</div>
+              <div class="fs-3 fw-bold">2</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filtros -->
+      <div class="card shadow-sm mb-3">
+        <div class="card-body">
+          <div class="row g-2 align-items-end">
+            <div class="col-12 col-md-4">
+              <label class="form-label small mb-1">Buscar meta</label>
+              <div class="input-group">
+                <span class="input-group-text bg-white"><i class="fa-solid fa-magnifying-glass"></i></span>
+                <input type="text" class="form-control" placeholder="Ej. Comunicación funcional...">
+              </div>
+            </div>
+            <div class="col-6 col-md-3">
+              <label class="form-label small mb-1">Paciente</label>
+              <select class="form-select">
+                <option selected>Todos</option>
+                <option>Santiago López</option>
+                <option>Valentina Rojas</option>
+                <option>Diego Medina</option>
+                <option>Camila Torres</option>
+              </select>
+            </div>
+            <div class="col-6 col-md-3">
+              <label class="form-label small mb-1">Estado</label>
+              <select class="form-select">
+                <option selected>Todos</option>
+                <option>En progreso</option>
+                <option>Cumplida</option>
+                <option>Próxima a vencer</option>
+                <option>Sin avance</option>
+                <option>Cancelada</option>
+              </select>
+            </div>
+            <div class="col-12 col-md-2 d-grid">
+              <button class="btn btn-outline-secondary"><i class="fa-solid fa-filter me-1"></i> Filtrar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Listado de metas -->
+      <div class="row g-3">
+
+        <div class="col-md-6 col-xl-4">
+          <div class="card goal-card shadow-sm h-100" data-bs-toggle="modal" data-bs-target="#modalVerMeta">
+            <div class="card-body">
+              <div class="d-flex align-items-start gap-3 mb-3">
+                <div class="goal-icon" style="background:#dc3545;"><i class="fa-solid fa-comments"></i></div>
+                <div class="flex-grow-1">
+                  <h6 class="mb-0">Comunicación funcional con PECS</h6>
+                  <small class="text-muted">Santiago López</small>
+                </div>
+                <span class="badge bg-primary">En progreso</span>
+              </div>
+              <div class="d-flex gap-1 flex-wrap mb-2">
+                <span class="badge badge-comunicacion">Comunicación</span>
+              </div>
+              <div class="d-flex justify-content-between small text-muted mb-1">
+                <span>Avance</span><span>60%</span>
+              </div>
+              <div class="progress progress-thin mb-2">
+                <div class="progress-bar bg-primary" style="width:60%"></div>
+              </div>
+              <div class="d-flex justify-content-between small text-muted">
+                <span><i class="fa-solid fa-calendar me-1"></i>Inicio: 01/07/2026</span>
+                <span>Vence: 30/09/2026</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-xl-4">
+          <div class="card goal-card shadow-sm h-100" data-bs-toggle="modal" data-bs-target="#modalVerMeta">
+            <div class="card-body">
+              <div class="d-flex align-items-start gap-3 mb-3">
+                <div class="goal-icon" style="background:#6f42c1;"><i class="fa-solid fa-people-arrows"></i></div>
+                <div class="flex-grow-1">
+                  <h6 class="mb-0">Esperar turno en juegos grupales</h6>
+                  <small class="text-muted">Valentina Rojas</small>
+                </div>
+                <span class="badge bg-warning text-dark">Próxima a vencer</span>
+              </div>
+              <div class="d-flex gap-1 flex-wrap mb-2">
+                <span class="badge badge-social">Social</span>
+              </div>
+              <div class="d-flex justify-content-between small text-muted mb-1">
+                <span>Avance</span><span>80%</span>
+              </div>
+              <div class="progress progress-thin mb-2">
+                <div class="progress-bar bg-warning" style="width:80%"></div>
+              </div>
+              <div class="d-flex justify-content-between small text-muted">
+                <span><i class="fa-solid fa-calendar me-1"></i>Inicio: 15/06/2026</span>
+                <span>Vence: 08/09/2026</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-xl-4">
+          <div class="card goal-card shadow-sm h-100" data-bs-toggle="modal" data-bs-target="#modalVerMeta">
+            <div class="card-body">
+              <div class="d-flex align-items-start gap-3 mb-3">
+                <div class="goal-icon" style="background:#198754;"><i class="fa-solid fa-check-double"></i></div>
+                <div class="flex-grow-1">
+                  <h6 class="mb-0">Vestirse de forma independiente</h6>
+                  <small class="text-muted">Diego Medina</small>
+                </div>
+                <span class="badge bg-success">Cumplida</span>
+              </div>
+              <div class="d-flex gap-1 flex-wrap mb-2">
+                <span class="badge badge-autonomia">Autonomía</span>
+              </div>
+              <div class="d-flex justify-content-between small text-muted mb-1">
+                <span>Avance</span><span>100%</span>
+              </div>
+              <div class="progress progress-thin mb-2">
+                <div class="progress-bar bg-success" style="width:100%"></div>
+              </div>
+              <div class="d-flex justify-content-between small text-muted">
+                <span><i class="fa-solid fa-calendar me-1"></i>Inicio: 01/05/2026</span>
+                <span>Vence: 31/07/2026</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- <div class="col-md-6 col-xl-4">
+          <div class="card goal-card shadow-sm h-100 d-flex align-items-center justify-content-center text-center p-4" data-bs-toggle="modal" data-bs-target="#modalMeta" style="border:2px dashed #ced4da; background:transparent;">
+            <div>
+              <i class="fa-solid fa-circle-plus fs-2 text-primary mb-2"></i>
+              <div class="text-muted">Crear nueva meta</div>
+            </div>
+          </div>
+        </div> -->
+
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- Modal: Nueva / Editar Meta -->
+<div class="modal fade" id="modalMeta" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title"><i class="fa-solid fa-bullseye me-2"></i>Nueva meta terapéutica</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <form>
+          <h6 class="text-primary mb-3">Información general</h6>
+          <div class="row g-3 mb-4">
+            <div class="col-md-6">
+              <label class="form-label">Paciente</label>
+              <select class="form-select">
+                <option>Santiago López</option>
+                <option>Valentina Rojas</option>
+                <option>Diego Medina</option>
+                <option>Camila Torres</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Área de desarrollo</label>
+              <select class="form-select">
+                <option>Comunicación</option>
+                <option>Habilidades sociales</option>
+                <option>Motora fina/gruesa</option>
+                <option>Cognitiva</option>
+                <option>Regulación sensorial</option>
+                <option>Autonomía / vida diaria</option>
+              </select>
+            </div>
+            <div class="col-12">
+              <label class="form-label">Título de la meta</label>
+              <input type="text" class="form-control" placeholder="Ej. Comunicación funcional con tarjetas PECS">
+            </div>
+            <div class="col-12">
+              <label class="form-label">Descripción del objetivo</label>
+              <textarea class="form-control" rows="3" placeholder="Describe qué se busca lograr y en qué contexto..."></textarea>
+            </div>
+          </div>
+
+          <h6 class="text-primary mb-3">Plazos y estado</h6>
+          <div class="row g-3 mb-4">
+            <div class="col-md-4">
+              <label class="form-label">Fecha de inicio</label>
+              <input type="date" class="form-control" value="2026-07-01">
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Fecha límite</label>
+              <input type="date" class="form-control" value="2026-09-30">
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Estado</label>
+              <select class="form-select">
+                <option>En progreso</option>
+                <option>Cumplida</option>
+                <option>Sin avance</option>
+                <option>Cancelada</option>
+              </select>
+            </div>
+            <div class="col-12">
+              <label class="form-label">Criterio de éxito</label>
+              <input type="text" class="form-control" placeholder="Ej. Realiza el intercambio comunicativo en 4 de 5 intentos, durante 3 sesiones consecutivas">
+            </div>
+          </div>
+
+          <h6 class="text-primary mb-3">Actividades relacionadas</h6>
+          <p class="text-muted small">Selecciona las actividades del banco que ayudan a trabajar esta meta.</p>
+          <div class="d-flex flex-wrap gap-2">
+            <span class="badge bg-primary p-2"><i class="fa-solid fa-check me-1"></i>Tarjetas de intercambio (PECS)</span>
+            <span class="badge bg-light text-dark border p-2">Juego de turnos</span>
+            <span class="badge bg-light text-dark border p-2">Caja de texturas</span>
+            <span class="badge bg-light text-dark border p-2">+ Agregar actividad</span>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+        <button type="button" class="btn btn-primary"><i class="fa-solid fa-floppy-disk me-1"></i> Guardar meta</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Ver Meta -->
+<div class="modal fade" id="modalVerMeta" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div>
+          <h5 class="modal-title mb-0">Comunicación funcional con PECS</h5>
+          <small class="text-muted">Santiago López · Comunicación</small>
+        </div>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+
+       <p>EN PROCESO... AQUI HISTORIAL DE AVANCE, Y DETALLES DE LA META</p>
+
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cerrar</button>
+        <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalMeta"><i class="fa-solid fa-pen me-1"></i> Editar meta</button>
+      </div>
+    </div>
+  </div>
+</div>

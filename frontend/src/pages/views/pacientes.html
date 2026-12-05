@@ -1,0 +1,352 @@
+<div class="patients-page">
+<div class="welcome-section ">
+    <div>
+        <p class="welcome-label">
+            GESTIÓN TERAPÉUTICA
+        </p>
+        <h1>Pacientes</h1>
+        <p>
+            Listado de niños y jovenes en seguimiento terapeutico.
+        </p>
+
+    </div>
+    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalPaciente">
+        <i class="fa-solid fa-plus me-1"></i> Nuevo paciente
+    </button>
+
+</div>
+<!-- Main content -->
+<div class="flex-grow-1">
+
+    <div class="container-fluid p-4">
+
+        <!-- Tarjetas resumen -->
+        <div class="row g-3 mb-4">
+            <div class="col-6 col-md-3">
+                <div class="card card-stat blue shadow-sm h-100">
+                    <div class="card-body">
+                        <div class="text-muted small">Total pacientes</div>
+                        <div class="fs-3 fw-bold">128</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="card card-stat green shadow-sm h-100">
+                    <div class="card-body">
+                        <div class="text-muted small">Activos</div>
+                        <div class="fs-3 fw-bold">112</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="card card-stat yellow shadow-sm h-100">
+                    <div class="card-body">
+                        <div class="text-muted small">Citas esta semana</div>
+                        <div class="fs-3 fw-bold">34</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="card card-stat red shadow-sm h-100">
+                    <div class="card-body">
+                        <div class="text-muted small">Casos nuevos (mes)</div>
+                        <div class="fs-3 fw-bold">9</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Filtros -->
+        <div class="card shadow-sm mb-3">
+            <div class="card-body">
+                <div class="row g-2 align-items-end">
+                    <div class="col-12 col-md-4">
+                        <label class="form-label small mb-1">Buscar</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-white"><i class="fa-solid fa-magnifying-glass"></i></span>
+                            <input type="text" class="form-control" placeholder="Nombre, código o representante...">
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <label class="form-label small mb-1">Nivel de apoyo</label>
+                        <select class="form-select">
+                            <option selected>Todos</option>
+                            <option>Nivel 1 - Apoyo</option>
+                            <option>Nivel 2 - Apoyo sustancial</option>
+                            <option>Nivel 3 - Apoyo muy sustancial</option>
+                        </select>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <label class="form-label small mb-1">Estado</label>
+                        <select class="form-select">
+                            <option selected>Todos</option>
+                            <option>Activo</option>
+                            <option>Inactivo</option>
+                            <option>En evaluación</option>
+                        </select>
+                    </div>
+                    <div class="col-12 col-md-2 d-grid">
+                        <button class="btn btn-outline-secondary"><i class="fa-solid fa-filter me-1"></i>
+                            Filtrar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tabla de pacientes -->
+        <div class="card shadow-sm">
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th><input class="form-check-input" type="checkbox"></th>
+                                <th>Paciente</th>
+                                <th>Edad</th>
+                                <th>Representante</th>
+                                <th>Nivel de apoyo</th>
+                                <th>Terapeuta asignado</th>
+                                <th>Estado</th>
+                                <th>Próxima cita</th>
+                                <th class="text-end">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><input class="form-check-input" type="checkbox"></td>
+                                <td>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <div class="avatar-circle">SL</div>
+                                        <div>
+                                            <div class="fw-semibold">Santiago López</div>
+                                            <div class="text-muted small">Código: PAC-0125</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>7 años</td>
+                                <td>Marcela López</td>
+                                <td><span class="badge badge-nivel-2">Nivel 2</span></td>
+                                <td>Lic. Andrea Ruiz</td>
+                                <td><span class="badge bg-success">Activo</span></td>
+                                <td>04/09/2026</td>
+                                <td class="text-end">
+                                    <button class="btn btn-sm btn-outline-secondary" data-bs-toggle="modal"
+                                        data-bs-target="#modalVerPaciente" title="Ver"><i
+                                            class="fa-solid fa-eye"></i></button>
+                                    <button class="btn btn-sm btn-outline-primary" data-bs-toggle="modal"
+                                        data-bs-target="#modalPaciente" title="Editar"><i
+                                            class="fa-solid fa-pen"></i></button>
+                                    <button class="btn btn-sm btn-outline-danger" title="Eliminar"><i
+                                            class="fa-solid fa-trash"></i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><input class="form-check-input" type="checkbox"></td>
+                                <td>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <div class="avatar-circle">VR</div>
+                                        <div>
+                                            <div class="fw-semibold">Valentina Rojas</div>
+                                            <div class="text-muted small">Código: PAC-0126</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>5 años</td>
+                                <td>Carlos Rojas</td>
+                                <td><span class="badge badge-nivel-1">Nivel 1</span></td>
+                                <td>Lic. Pedro Salas</td>
+                                <td><span class="badge bg-success">Activo</span></td>
+                                <td>05/09/2026</td>
+                                <td class="text-end">
+                                    <button class="btn btn-sm btn-outline-secondary" data-bs-toggle="modal"
+                                        data-bs-target="#modalVerPaciente" title="Ver"><i
+                                            class="fa-solid fa-eye"></i></button>
+                                    <button class="btn btn-sm btn-outline-primary" data-bs-toggle="modal"
+                                        data-bs-target="#modalPaciente" title="Editar"><i
+                                            class="fa-solid fa-pen"></i></button>
+                                    <button class="btn btn-sm btn-outline-danger" title="Eliminar"><i
+                                            class="fa-solid fa-trash"></i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><input class="form-check-input" type="checkbox"></td>
+                                <td>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <div class="avatar-circle">DM</div>
+                                        <div>
+                                            <div class="fw-semibold">Diego Medina</div>
+                                            <div class="text-muted small">Código: PAC-0127</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>9 años</td>
+                                <td>Laura Medina</td>
+                                <td><span class="badge badge-nivel-3">Nivel 3</span></td>
+                                <td>Lic. Andrea Ruiz</td>
+                                <td><span class="badge bg-warning text-dark">En evaluación</span></td>
+                                <td>—</td>
+                                <td class="text-end">
+                                    <button class="btn btn-sm btn-outline-secondary" data-bs-toggle="modal"
+                                        data-bs-target="#modalVerPaciente" title="Ver"><i
+                                            class="fa-solid fa-eye"></i></button>
+                                    <button class="btn btn-sm btn-outline-primary" data-bs-toggle="modal"
+                                        data-bs-target="#modalPaciente" title="Editar"><i
+                                            class="fa-solid fa-pen"></i></button>
+                                    <button class="btn btn-sm btn-outline-danger" title="Eliminar"><i
+                                            class="fa-solid fa-trash"></i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><input class="form-check-input" type="checkbox"></td>
+                                <td>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <div class="avatar-circle">CT</div>
+                                        <div>
+                                            <div class="fw-semibold">Camila Torres</div>
+                                            <div class="text-muted small">Código: PAC-0128</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>6 años</td>
+                                <td>José Torres</td>
+                                <td><span class="badge badge-nivel-2">Nivel 2</span></td>
+                                <td>Lic. Pedro Salas</td>
+                                <td><span class="badge bg-secondary">Inactivo</span></td>
+                                <td>—</td>
+                                <td class="text-end">
+                                    <button class="btn btn-sm btn-outline-secondary" data-bs-toggle="modal"
+                                        data-bs-target="#modalVerPaciente" title="Ver"><i
+                                            class="fa-solid fa-eye"></i></button>
+                                    <button class="btn btn-sm btn-outline-primary" data-bs-toggle="modal"
+                                        data-bs-target="#modalPaciente" title="Editar"><i
+                                            class="fa-solid fa-pen"></i></button>
+                                    <button class="btn btn-sm btn-outline-danger" title="Eliminar"><i
+                                            class="fa-solid fa-trash"></i></button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="card-footer d-flex justify-content-between align-items-center bg-white">
+                <small class="text-muted">Mostrando 4 de 128 pacientes</small>
+                <nav>
+                    <ul class="pagination pagination-sm mb-0">
+                        <li class="page-item disabled"><a class="page-link" href="#">Anterior</a></li>
+                        <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                        <li class="page-item"><a class="page-link" href="#">2</a></li>
+                        <li class="page-item"><a class="page-link" href="#">3</a></li>
+                        <li class="page-item"><a class="page-link" href="#">Siguiente</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+
+    </div>
+</div>
+</div>
+
+<!-- Modal: Nuevo / Editar Paciente -->
+<div class="modal fade" id="modalPaciente" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Registrar Paciente</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <form>
+          <h6 class="text-primary mb-3">Datos personales</h6>
+          <div class="row g-3 mb-4">
+            <div class="col-md-6">
+              <label class="form-label">Nombres</label>
+              <input type="text" class="form-control" placeholder="Ej. Santiago">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Apellidos</label>
+              <input type="text" class="form-control" placeholder="Ej. López">
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Fecha de nacimiento</label>
+              <input type="date" class="form-control">
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Género</label>
+              <select class="form-select">
+                <option>Masculino</option>
+                <option>Femenino</option>
+                <option>Otro</option>
+              </select>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Documento de identidad</label>
+              <input type="text" class="form-control" placeholder="DNI / Cédula">
+            </div>
+          </div>
+
+          <h6 class="text-primary mb-3">Información clínica</h6>
+          <div class="row g-3 mb-4">
+            <div class="col-md-6">
+              <label class="form-label">Nivel de apoyo (DSM-5)</label>
+              <select class="form-select">
+                <option>Nivel 1 - Requiere apoyo</option>
+                <option>Nivel 2 - Requiere apoyo sustancial</option>
+                <option>Nivel 3 - Requiere apoyo muy sustancial</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Fecha de diagnóstico</label>
+              <input type="date" class="form-control">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Terapeuta asignado</label>
+              <select class="form-select">
+                <option>Lic. Andrea Ruiz</option>
+                <option>Lic. Pedro Salas</option>
+                <option>Lic. Fabiola Chávez</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Estado</label>
+              <select class="form-select">
+                <option>Activo</option>
+                <option>Inactivo</option>
+                <option>En evaluación</option>
+              </select>
+            </div>
+            <div class="col-12">
+              <label class="form-label">Observaciones / necesidades particulares</label>
+              <textarea class="form-control" rows="3" placeholder="Sensibilidades, rutinas, comunicación preferida, etc."></textarea>
+            </div>
+          </div>
+
+          <h6 class="text-primary mb-3">Representante / tutor</h6>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label">Nombre completo</label>
+              <input type="text" class="form-control">
+            </div>
+            <div class="col-md-3">
+              <label class="form-label">Teléfono</label>
+              <input type="tel" class="form-control">
+            </div>
+            <div class="col-md-3">
+              <label class="form-label">Parentesco</label>
+              <input type="text" class="form-control" placeholder="Madre, padre, tutor...">
+            </div>
+            <div class="col-md-12">
+              <label class="form-label">Correo electrónico</label>
+              <input type="email" class="form-control">
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+        <button type="button" class="btn btn-primary"><i class="fa-solid fa-floppy-disk me-1"></i> Guardar paciente</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+

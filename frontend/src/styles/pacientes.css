@@ -1,0 +1,179 @@
+/* Componentes exclusivos del módulo Pacientes */
+.patients-page .btn-outline-primary {
+    --bs-btn-color: var(--primary-purple);
+    --bs-btn-border-color: #d8d5ff;
+    --bs-btn-hover-bg: var(--primary-purple);
+    --bs-btn-hover-border-color: var(--primary-purple);
+}
+
+.patients-page .table {
+    margin: 0;
+    color: var(--dark-text);
+    font-size: 0.76rem;
+}
+
+.patients-page .table > :not(caption) > * > * {
+    padding: 15px 16px;
+    border-color: #f0f2f5;
+}
+
+.patients-page .table thead th {
+    color: var(--muted-text);
+    background: #fafbfc;
+    font-size: 0.65rem;
+    font-weight: 800;
+    letter-spacing: 0.35px;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.patients-page .table-hover > tbody > tr:hover > * {
+    --bs-table-bg-state: #faf9ff;
+}
+
+.avatar-circle {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 11px;
+    background: #eeecff;
+    color: var(--primary-purple);
+    font-size: 0.68rem;
+    font-weight: 800;
+}
+
+.patients-page .badge {
+    padding: 5px 8px;
+    border-radius: 20px;
+    font-size: 0.62rem;
+    font-weight: 700;
+}
+
+.badge-nivel-1 { color: #347a7d; background: #e6f5f5; }
+.badge-nivel-2 { color: #655fc4; background: #eeecff; }
+.badge-nivel-3 { color: #b7791f; background: #fff2df; }
+
+.patients-page .card-footer {
+    padding: 13px 20px;
+    border-color: var(--border);
+    font-size: 0.72rem;
+}
+
+.patients-page .page-link {
+    color: var(--primary-purple);
+    border-color: var(--border);
+    font-size: 0.7rem;
+}
+
+.patients-page .page-item.active .page-link {
+    background: var(--primary-purple);
+    border-color: var(--primary-purple);
+}
+
+#modalPaciente .modal-content {
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 24px 60px rgba(15, 23, 42, 0.16);
+}
+
+#modalPaciente .modal-header {
+    padding: 19px 24px;
+    border-bottom: 1px solid var(--border);
+    background: #faf9ff;
+}
+
+#modalPaciente .modal-title {
+    color: var(--dark-text);
+    font-size: 0.95rem;
+    font-weight: 800;
+}
+
+#modalPaciente .modal-title i { color: var(--primary-purple); }
+
+#modalPaciente .btn-close {
+    width: 0.75rem;
+    height: 0.75rem;
+    opacity: 0.55;
+}
+
+#modalPaciente .modal-body { padding: 24px; }
+
+#modalPaciente h6.text-primary {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 2px;
+    color: var(--primary-purple) !important;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.45px;
+    text-transform: uppercase;
+}
+
+#modalPaciente h6.text-primary::before {
+    width: 7px;
+    height: 7px;
+    content: '';
+    border-radius: 50%;
+    background: var(--primary-purple);
+}
+
+#modalPaciente .form-label {
+    margin-bottom: 6px;
+    color: var(--muted-text);
+    font-size: 0.7rem;
+    font-weight: 700;
+}
+
+#modalPaciente .form-control,
+#modalPaciente .form-select {
+    min-height: 42px;
+    border-color: var(--border);
+    border-radius: 9px;
+    color: var(--dark-text);
+    font-size: 0.78rem;
+}
+
+#modalPaciente textarea.form-control {
+    min-height: auto;
+    padding-top: 10px;
+    resize: vertical;
+}
+
+#modalPaciente .form-control::placeholder { color: #a6b0bf; }
+
+#modalPaciente .form-control:focus,
+#modalPaciente .form-select:focus {
+    border-color: #b9b5ff;
+    box-shadow: 0 0 0 0.2rem rgba(108, 99, 255, 0.12);
+}
+
+#modalPaciente .modal-footer {
+    padding: 16px 24px;
+    border-top: 1px solid var(--border);
+    background: #fafbfc;
+}
+
+#modalPaciente .btn {
+    border-radius: 9px;
+    font-size: 0.76rem;
+    font-weight: 700;
+}
+
+#modalPaciente .btn-primary {
+    --bs-btn-bg: var(--primary-purple);
+    --bs-btn-border-color: var(--primary-purple);
+    --bs-btn-hover-bg: var(--primary-purple-dark);
+    --bs-btn-hover-border-color: var(--primary-purple-dark);
+}
+
+#modalPaciente .btn-outline-secondary {
+    --bs-btn-color: var(--muted-text);
+    --bs-btn-border-color: var(--border);
+    --bs-btn-hover-color: var(--primary-purple);
+    --bs-btn-hover-bg: #f8f7ff;
+    --bs-btn-hover-border-color: #d8d5ff;
+}

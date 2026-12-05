@@ -1,0 +1,306 @@
+/* Componentes exclusivos del módulo Metas terapéuticas */
+.metas-page .btn-primary {
+    --bs-btn-bg: var(--primary-purple);
+    --bs-btn-border-color: var(--primary-purple);
+    --bs-btn-hover-bg: var(--primary-purple-dark);
+    --bs-btn-hover-border-color: var(--primary-purple-dark);
+    border-radius: 9px;
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+
+.metas-page .card {
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: none !important;
+}
+
+/* Métricas */
+.metas-page .card-stat { position: relative; }
+.metas-page .card-stat .card-body { padding: 20px; }
+
+.metas-page .card-stat .text-muted {
+    color: var(--muted-text) !important;
+    font-size: 0.7rem !important;
+    font-weight: 600;
+}
+
+.metas-page .card-stat .fs-3 {
+    margin-top: 5px;
+    color: var(--dark-text);
+    font-size: 1.45rem !important;
+}
+
+.metas-page .card-stat::before {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 4px;
+    content: '';
+}
+
+.metas-page .card-stat.blue::before { background: #4b83d4; }
+.metas-page .card-stat.green::before { background: #3d9398; }
+.metas-page .card-stat.yellow::before { background: #e69a35; }
+.metas-page .card-stat.red::before { background: #e05b71; }
+
+/* Filtros */
+.metas-page .card-body { padding: 20px; }
+
+.metas-page .form-label,
+.metas-page .form-control,
+.metas-page .form-select,
+.metas-page .input-group-text {
+    font-size: 0.76rem;
+}
+
+.metas-page .form-label {
+    color: var(--muted-text);
+    font-weight: 700;
+}
+
+.metas-page .form-control,
+.metas-page .form-select,
+.metas-page .input-group-text {
+    min-height: 40px;
+    border-color: var(--border);
+}
+
+.metas-page .input-group-text {
+    color: #94a3b8;
+    border-radius: 9px 0 0 9px;
+}
+
+.metas-page .input-group .form-control { border-radius: 0 9px 9px 0; }
+
+.metas-page .form-control:focus,
+.metas-page .form-select:focus {
+    border-color: #b9b5ff;
+    box-shadow: 0 0 0 0.2rem rgba(108, 99, 255, 0.12);
+}
+
+.metas-page .btn-outline-secondary {
+    --bs-btn-color: var(--muted-text);
+    --bs-btn-border-color: var(--border);
+    --bs-btn-hover-color: var(--primary-purple);
+    --bs-btn-hover-bg: #f8f7ff;
+    --bs-btn-hover-border-color: #d8d5ff;
+    border-radius: 9px;
+    font-size: 0.76rem;
+    font-weight: 700;
+}
+
+/* Tarjetas de metas */
+.metas-page .goal-card {
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.metas-page .goal-card:hover {
+    transform: translateY(-3px);
+    border-color: #d8d5ff;
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08) !important;
+}
+
+.metas-page .goal-card .card-body { padding: 20px; }
+
+.metas-page .goal-card h6 {
+    color: var(--dark-text);
+    font-size: 0.82rem;
+    font-weight: 800;
+    line-height: 1.35;
+}
+
+.metas-page .goal-card .text-muted {
+    color: var(--muted-text) !important;
+    font-size: 0.68rem !important;
+}
+
+.metas-page .goal-icon {
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 13px;
+    color: #fff;
+    font-size: 1rem;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+}
+
+.metas-page .goal-card .badge {
+    padding: 5px 8px;
+    border-radius: 20px;
+    font-size: 0.6rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.metas-page .badge-comunicacion { color: #655fc4; background: #eeecff; }
+.metas-page .badge-social { color: #347a7d; background: #e6f5f5; }
+.metas-page .badge-autonomia { color: #b7791f; background: #fff2df; }
+
+.metas-page .progress-thin {
+    height: 7px;
+    overflow: hidden;
+    background: #eef0f4;
+    border-radius: 50px;
+}
+
+.metas-page .progress-bar { border-radius: inherit; }
+.metas-page .progress-bar.bg-primary { background-color: var(--primary-purple) !important; }
+
+/* Modales */
+#modalMeta .modal-content,
+#modalVerMeta .modal-content {
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 24px 60px rgba(15, 23, 42, 0.16);
+}
+
+#modalMeta .modal-header,
+#modalVerMeta .modal-header {
+    padding: 19px 24px;
+    border-bottom: 1px solid var(--border);
+    background: #faf9ff;
+}
+
+#modalMeta .modal-title,
+#modalVerMeta .modal-title {
+    color: var(--dark-text);
+    font-size: 0.95rem;
+    font-weight: 800;
+}
+
+#modalMeta .modal-title i { color: var(--primary-purple); }
+
+#modalMeta .modal-header .text-muted,
+#modalVerMeta .modal-header .text-muted {
+    color: var(--muted-text) !important;
+    font-size: 0.68rem;
+}
+
+#modalMeta .btn-close,
+#modalVerMeta .btn-close {
+    width: 0.75rem;
+    height: 0.75rem;
+    opacity: 0.55;
+}
+
+#modalMeta .modal-body,
+#modalVerMeta .modal-body { padding: 24px; }
+
+#modalMeta h6.text-primary {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--primary-purple) !important;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.45px;
+    text-transform: uppercase;
+}
+
+#modalMeta h6.text-primary::before {
+    width: 7px;
+    height: 7px;
+    flex-shrink: 0;
+    content: '';
+    border-radius: 50%;
+    background: var(--primary-purple);
+}
+
+#modalMeta .form-label {
+    margin-bottom: 6px;
+    color: var(--muted-text);
+    font-size: 0.7rem;
+    font-weight: 700;
+}
+
+#modalMeta .form-control,
+#modalMeta .form-select {
+    min-height: 42px;
+    border-color: var(--border);
+    border-radius: 9px;
+    color: var(--dark-text);
+    font-size: 0.78rem;
+}
+
+#modalMeta textarea.form-control { min-height: auto; }
+
+#modalMeta .form-control:focus,
+#modalMeta .form-select:focus {
+    border-color: #b9b5ff;
+    box-shadow: 0 0 0 0.2rem rgba(108, 99, 255, 0.12);
+}
+
+#modalMeta .text-muted,
+#modalVerMeta .modal-body > p {
+    color: var(--muted-text) !important;
+    font-size: 0.72rem;
+    line-height: 1.55;
+}
+
+#modalMeta .badge {
+    border-radius: 9px;
+    font-size: 0.68rem;
+    font-weight: 700;
+}
+
+#modalMeta .badge.bg-primary {
+    background: #eeecff !important;
+    color: var(--primary-purple) !important;
+}
+
+#modalMeta .badge.bg-light {
+    border-color: var(--border) !important;
+    color: var(--muted-text) !important;
+    background: #fff !important;
+}
+
+#modalMeta .modal-footer,
+#modalVerMeta .modal-footer {
+    padding: 16px 24px;
+    border-top: 1px solid var(--border);
+    background: #fafbfc;
+}
+
+#modalMeta .btn,
+#modalVerMeta .btn {
+    border-radius: 9px;
+    font-size: 0.76rem;
+    font-weight: 700;
+}
+
+#modalMeta .btn-primary,
+#modalVerMeta .btn-primary {
+    --bs-btn-bg: var(--primary-purple);
+    --bs-btn-border-color: var(--primary-purple);
+    --bs-btn-hover-bg: var(--primary-purple-dark);
+    --bs-btn-hover-border-color: var(--primary-purple-dark);
+}
+
+#modalMeta .btn-outline-secondary,
+#modalVerMeta .btn-outline-secondary {
+    --bs-btn-color: var(--muted-text);
+    --bs-btn-border-color: var(--border);
+    --bs-btn-hover-color: var(--primary-purple);
+    --bs-btn-hover-bg: #f8f7ff;
+    --bs-btn-hover-border-color: #d8d5ff;
+}
+
+@media (max-width: 575.98px) {
+    .metas-page .card-body,
+    .metas-page .goal-card .card-body { padding: 16px; }
+
+    #modalMeta .modal-header,
+    #modalVerMeta .modal-header,
+    #modalMeta .modal-body,
+    #modalVerMeta .modal-body,
+    #modalMeta .modal-footer,
+    #modalVerMeta .modal-footer {
+        padding-right: 18px;
+        padding-left: 18px;
+    }
+}

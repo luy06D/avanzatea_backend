@@ -1,0 +1,379 @@
+<div class="users-page">
+<div class="welcome-section ">
+    <div>
+        <p class="welcome-label">
+            ADMINISTRACIÓN
+        </p>
+        <h1>Usuarios</h1>
+        <p>
+            Gestiona las cuentas, roles y permisos de acceso a la plataforma.
+        </p>
+
+    </div>
+    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalUsuario" onclick="modoNuevoUsuario()">
+        <i class="fa-solid fa-user-plus me-1"></i> Nuevo usuario
+    </button>
+
+</div>
+<!-- Main content -->
+<div class="flex-grow-1">
+
+    <div class="container-fluid p-4">
+
+        <!-- Tabla de usuarios -->
+        <div class="card shadow-sm">
+            <div class="card-header bg-white">
+                <div class="row g-2 align-items-center">
+                    <div class="col-12 col-md-6">
+                        <div class="input-group">
+                            <span class="input-group-text bg-white"><i class="fa-solid fa-magnifying-glass"></i></span>
+                            <input type="text" id="buscarUsuario" class="form-control" placeholder="Buscar por nombre o correo...">
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-3">
+                        <select class="form-select" id="filtroRol">
+                            <option value="">Todos los roles</option>
+                            <option>Administrador</option>
+                            <option>Terapeuta</option>
+                            <option>Recepcionista</option>
+                            <option>Supervisor</option>
+                        </select>
+                    </div>
+                    <div class="col-12 col-md-3">
+                        <select class="form-select" id="filtroEstado">
+                            <option value="">Todos los estados</option>
+                            <option>Activo</option>
+                            <option>Inactivo</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0" id="tablaUsuarios">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Usuario</th>
+                                <th>Rol</th>
+                                <th>Teléfono</th>
+                                <th>Último acceso</th>
+                                <th>Estado</th>
+                                <th class="text-end">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr data-nombre="Daniela Fernández" data-correo="daniela.fernandez@avanzatea.com" data-telefono="987 654 321" data-rol="Administrador" data-estado="Activo">
+                                <td>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <div class="avatar-circle">DF</div>
+                                        <div>
+                                            <div class="fw-semibold">Daniela Fernández</div>
+                                            <div class="text-muted small">daniela.fernandez@avanzatea.com</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td><span class="badge badge-rol-admin">Administrador</span></td>
+                                <td>987 654 321</td>
+                                <td>Hoy, 09:12 a. m.</td>
+                                <td><span class="badge bg-success">Activo</span></td>
+                                <td class="text-end">
+                                    <button class="btn btn-sm btn-outline-secondary" data-bs-toggle="modal"
+                                        data-bs-target="#modalVerUsuario" title="Ver" onclick="verUsuario(this)"><i
+                                            class="fa-solid fa-eye"></i></button>
+                                    <button class="btn btn-sm btn-outline-primary" data-bs-toggle="modal"
+                                        data-bs-target="#modalUsuario" title="Editar" onclick="editarUsuario(this)"><i
+                                            class="fa-solid fa-pen"></i></button>
+                                    <button class="btn btn-sm btn-outline-danger" title="Eliminar" data-bs-toggle="modal"
+                                        data-bs-target="#modalEliminarUsuario" onclick="prepararEliminarUsuario(this)"><i
+                                            class="fa-solid fa-trash"></i></button>
+                                </td>
+                            </tr>
+                            <tr data-nombre="Andrea Ruiz" data-correo="andrea.ruiz@avanzatea.com" data-telefono="945 112 233" data-rol="Terapeuta" data-estado="Activo">
+                                <td>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <div class="avatar-circle">AR</div>
+                                        <div>
+                                            <div class="fw-semibold">Lic. Andrea Ruiz</div>
+                                            <div class="text-muted small">andrea.ruiz@avanzatea.com</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td><span class="badge badge-rol-terapeuta">Terapeuta</span></td>
+                                <td>945 112 233</td>
+                                <td>Hoy, 08:47 a. m.</td>
+                                <td><span class="badge bg-success">Activo</span></td>
+                                <td class="text-end">
+                                    <button class="btn btn-sm btn-outline-secondary" data-bs-toggle="modal"
+                                        data-bs-target="#modalVerUsuario" title="Ver" onclick="verUsuario(this)"><i
+                                            class="fa-solid fa-eye"></i></button>
+                                    <button class="btn btn-sm btn-outline-primary" data-bs-toggle="modal"
+                                        data-bs-target="#modalUsuario" title="Editar" onclick="editarUsuario(this)"><i
+                                            class="fa-solid fa-pen"></i></button>
+                                    <button class="btn btn-sm btn-outline-danger" title="Eliminar" data-bs-toggle="modal"
+                                        data-bs-target="#modalEliminarUsuario" onclick="prepararEliminarUsuario(this)"><i
+                                            class="fa-solid fa-trash"></i></button>
+                                </td>
+                            </tr>
+                            <tr data-nombre="Pedro Salas" data-correo="pedro.salas@avanzatea.com" data-telefono="978 224 556" data-rol="Terapeuta" data-estado="Activo">
+                                <td>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <div class="avatar-circle">PS</div>
+                                        <div>
+                                            <div class="fw-semibold">Lic. Pedro Salas</div>
+                                            <div class="text-muted small">pedro.salas@avanzatea.com</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td><span class="badge badge-rol-terapeuta">Terapeuta</span></td>
+                                <td>978 224 556</td>
+                                <td>Ayer, 06:30 p. m.</td>
+                                <td><span class="badge bg-success">Activo</span></td>
+                                <td class="text-end">
+                                    <button class="btn btn-sm btn-outline-secondary" data-bs-toggle="modal"
+                                        data-bs-target="#modalVerUsuario" title="Ver" onclick="verUsuario(this)"><i
+                                            class="fa-solid fa-eye"></i></button>
+                                    <button class="btn btn-sm btn-outline-primary" data-bs-toggle="modal"
+                                        data-bs-target="#modalUsuario" title="Editar" onclick="editarUsuario(this)"><i
+                                            class="fa-solid fa-pen"></i></button>
+                                    <button class="btn btn-sm btn-outline-danger" title="Eliminar" data-bs-toggle="modal"
+                                        data-bs-target="#modalEliminarUsuario" onclick="prepararEliminarUsuario(this)"><i
+                                            class="fa-solid fa-trash"></i></button>
+                                </td>
+                            </tr>
+                            <tr data-nombre="Fabiola Chávez" data-correo="fabiola.chavez@avanzatea.com" data-telefono="912 334 887" data-rol="Terapeuta" data-estado="Inactivo">
+                                <td>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <div class="avatar-circle">FC</div>
+                                        <div>
+                                            <div class="fw-semibold">Lic. Fabiola Chávez</div>
+                                            <div class="text-muted small">fabiola.chavez@avanzatea.com</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td><span class="badge badge-rol-terapeuta">Terapeuta</span></td>
+                                <td>912 334 887</td>
+                                <td>12/08/2026</td>
+                                <td><span class="badge bg-secondary">Inactivo</span></td>
+                                <td class="text-end">
+                                    <button class="btn btn-sm btn-outline-secondary" data-bs-toggle="modal"
+                                        data-bs-target="#modalVerUsuario" title="Ver" onclick="verUsuario(this)"><i
+                                            class="fa-solid fa-eye"></i></button>
+                                    <button class="btn btn-sm btn-outline-primary" data-bs-toggle="modal"
+                                        data-bs-target="#modalUsuario" title="Editar" onclick="editarUsuario(this)"><i
+                                            class="fa-solid fa-pen"></i></button>
+                                    <button class="btn btn-sm btn-outline-danger" title="Eliminar" data-bs-toggle="modal"
+                                        data-bs-target="#modalEliminarUsuario" onclick="prepararEliminarUsuario(this)"><i
+                                            class="fa-solid fa-trash"></i></button>
+                                </td>
+                            </tr>
+                            <tr data-nombre="Jorge Mendoza" data-correo="jorge.mendoza@avanzatea.com" data-telefono="998 776 554" data-rol="Recepcionista" data-estado="Activo">
+                                <td>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <div class="avatar-circle">JM</div>
+                                        <div>
+                                            <div class="fw-semibold">Jorge Mendoza</div>
+                                            <div class="text-muted small">jorge.mendoza@avanzatea.com</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td><span class="badge badge-rol-recepcion">Recepcionista</span></td>
+                                <td>998 776 554</td>
+                                <td>Hoy, 07:58 a. m.</td>
+                                <td><span class="badge bg-success">Activo</span></td>
+                                <td class="text-end">
+                                    <button class="btn btn-sm btn-outline-secondary" data-bs-toggle="modal"
+                                        data-bs-target="#modalVerUsuario" title="Ver" onclick="verUsuario(this)"><i
+                                            class="fa-solid fa-eye"></i></button>
+                                    <button class="btn btn-sm btn-outline-primary" data-bs-toggle="modal"
+                                        data-bs-target="#modalUsuario" title="Editar" onclick="editarUsuario(this)"><i
+                                            class="fa-solid fa-pen"></i></button>
+                                    <button class="btn btn-sm btn-outline-danger" title="Eliminar" data-bs-toggle="modal"
+                                        data-bs-target="#modalEliminarUsuario" onclick="prepararEliminarUsuario(this)"><i
+                                            class="fa-solid fa-trash"></i></button>
+                                </td>
+                            </tr>
+                            <tr data-nombre="Lucía Paredes" data-correo="lucia.paredes@avanzatea.com" data-telefono="933 221 445" data-rol="Supervisor" data-estado="Activo">
+                                <td>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <div class="avatar-circle">LP</div>
+                                        <div>
+                                            <div class="fw-semibold">Lucía Paredes</div>
+                                            <div class="text-muted small">lucia.paredes@avanzatea.com</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td><span class="badge badge-rol-supervisor">Supervisor</span></td>
+                                <td>933 221 445</td>
+                                <td>Hace 3 días</td>
+                                <td><span class="badge bg-success">Activo</span></td>
+                                <td class="text-end">
+                                    <button class="btn btn-sm btn-outline-secondary" data-bs-toggle="modal"
+                                        data-bs-target="#modalVerUsuario" title="Ver" onclick="verUsuario(this)"><i
+                                            class="fa-solid fa-eye"></i></button>
+                                    <button class="btn btn-sm btn-outline-primary" data-bs-toggle="modal"
+                                        data-bs-target="#modalUsuario" title="Editar" onclick="editarUsuario(this)"><i
+                                            class="fa-solid fa-pen"></i></button>
+                                    <button class="btn btn-sm btn-outline-danger" title="Eliminar" data-bs-toggle="modal"
+                                        data-bs-target="#modalEliminarUsuario" onclick="prepararEliminarUsuario(this)"><i
+                                            class="fa-solid fa-trash"></i></button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div id="sinResultadosUsuarios" class="text-center text-muted py-5 d-none">
+                    <i class="fa-solid fa-user-slash mb-2 d-block fs-3"></i>
+                    No se encontraron usuarios con esos filtros.
+                </div>
+            </div>
+            <div class="card-footer d-flex justify-content-between align-items-center bg-white">
+                <small class="text-muted" id="conteoUsuarios">Mostrando 6 de 24 usuarios</small>
+                <nav>
+                    <ul class="pagination pagination-sm mb-0">
+                        <li class="page-item disabled"><a class="page-link" href="#">Anterior</a></li>
+                        <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                        <li class="page-item"><a class="page-link" href="#">2</a></li>
+                        <li class="page-item"><a class="page-link" href="#">3</a></li>
+                        <li class="page-item"><a class="page-link" href="#">Siguiente</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+
+    </div>
+</div>
+</div>
+
+<!-- Modal: Nuevo / Editar Usuario -->
+<div class="modal fade" id="modalUsuario" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="tituloModalUsuario"><i class="fa-solid fa-user-plus me-2"></i>Registrar usuario</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <form id="formUsuario">
+          <h6 class="text-primary mb-3">Datos personales</h6>
+          <div class="row g-3 mb-4">
+            <div class="col-md-6">
+              <label class="form-label">Nombres</label>
+              <input type="text" class="form-control" id="usrNombres" placeholder="Ej. Daniela">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Apellidos</label>
+              <input type="text" class="form-control" id="usrApellidos" placeholder="Ej. Fernández">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Correo electrónico</label>
+              <input type="email" class="form-control" id="usrCorreo" placeholder="usuario@avanzatea.com">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Teléfono</label>
+              <input type="tel" class="form-control" id="usrTelefono" placeholder="987 654 321">
+            </div>
+          </div>
+
+          <h6 class="text-primary mb-3">Acceso y permisos</h6>
+          <div class="row g-3 mb-4">
+            <div class="col-md-6">
+              <label class="form-label">Rol</label>
+              <select class="form-select" id="usrRol">
+                <option>Administrador</option>
+                <option>Terapeuta</option>
+                <option>Recepcionista</option>
+                <option>Supervisor</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Estado</label>
+              <select class="form-select" id="usrEstado">
+                <option>Activo</option>
+                <option>Inactivo</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Contraseña temporal</label>
+              <input type="password" class="form-control" id="usrPassword" placeholder="••••••••">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Confirmar contraseña</label>
+              <input type="password" class="form-control" id="usrPasswordConfirm" placeholder="••••••••">
+            </div>
+            <div class="col-12">
+              <div class="form-check form-switch">
+                <input class="form-check-input" type="checkbox" role="switch" id="usrRequiereCambio" checked>
+                <label class="form-check-label small" for="usrRequiereCambio">Solicitar cambio de contraseña en el primer inicio de sesión</label>
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+        <button type="button" class="btn btn-primary" onclick="guardarUsuario()"><i class="fa-solid fa-floppy-disk me-1"></i> <span id="textoGuardarUsuario">Guardar usuario</span></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Ver Usuario -->
+<div class="modal fade" id="modalVerUsuario" tabindex="-1">
+  <div class="modal-dialog modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title"><i class="fa-solid fa-id-badge me-2"></i>Detalle del usuario</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="d-flex align-items-center gap-3 mb-4">
+            <div class="avatar-circle avatar-circle-lg" id="verUsrAvatar">DF</div>
+            <div>
+                <div class="fw-bold fs-6" id="verUsrNombre">Daniela Fernández</div>
+                <div class="text-muted small" id="verUsrCorreo">daniela.fernandez@avanzatea.com</div>
+            </div>
+        </div>
+        <div class="row g-3">
+            <div class="col-6">
+                <div class="detail-label">Rol</div>
+                <div class="detail-value" id="verUsrRol">Administrador</div>
+            </div>
+            <div class="col-6">
+                <div class="detail-label">Estado</div>
+                <div class="detail-value" id="verUsrEstado">Activo</div>
+            </div>
+            <div class="col-6">
+                <div class="detail-label">Teléfono</div>
+                <div class="detail-value" id="verUsrTelefono">987 654 321</div>
+            </div>
+            <div class="col-6">
+                <div class="detail-label">Último acceso</div>
+                <div class="detail-value" id="verUsrAcceso">Hoy, 09:12 a. m.</div>
+            </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cerrar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Confirmar eliminación -->
+<div class="modal fade" id="modalEliminarUsuario" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered modal-sm">
+    <div class="modal-content">
+      <div class="modal-body text-center py-4">
+        <div class="delete-icon mx-auto mb-3">
+            <i class="fa-solid fa-trash"></i>
+        </div>
+        <h6 class="fw-bold mb-1">¿Eliminar usuario?</h6>
+        <p class="text-muted small mb-0">Esta acción eliminará a <strong id="nombreUsuarioEliminar">este usuario</strong> y no se puede deshacer.</p>
+      </div>
+      <div class="modal-footer justify-content-center border-0 pt-0">
+        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+        <button type="button" class="btn btn-danger" onclick="confirmarEliminarUsuario()">Sí, eliminar</button>
+      </div>
+    </div>
+  </div>
+</div>

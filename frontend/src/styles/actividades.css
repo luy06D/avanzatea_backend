@@ -1,0 +1,366 @@
+/* Componentes exclusivos del módulo Actividades */
+.activity-page .btn-primary {
+    --bs-btn-bg: var(--primary-purple);
+    --bs-btn-border-color: var(--primary-purple);
+    --bs-btn-hover-bg: var(--primary-purple-dark);
+    --bs-btn-hover-border-color: var(--primary-purple-dark);
+    border-radius: 9px;
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+
+.activity-page .card {
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: none !important;
+}
+
+.activity-page .card-stat {
+    position: relative;
+}
+
+.activity-page .card-stat .card-body { padding: 20px; }
+
+.activity-page .card-stat .text-muted {
+    color: var(--muted-text) !important;
+    font-size: 0.7rem !important;
+    font-weight: 600;
+}
+
+.activity-page .card-stat .fs-3 {
+    margin-top: 5px;
+    color: var(--dark-text);
+    font-size: 1.45rem !important;
+}
+
+.activity-page .card-stat::before {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 4px;
+    content: '';
+}
+
+.activity-page .card-stat.blue::before { background: #4b83d4; }
+.activity-page .card-stat.green::before { background: #3d9398; }
+.activity-page .card-stat.yellow::before { background: #e69a35; }
+.activity-page .card-stat.purple::before { background: var(--primary-purple); }
+
+.activity-page .card-body { padding: 20px; }
+
+.activity-page .form-label,
+.activity-page .form-control,
+.activity-page .form-select,
+.activity-page .input-group-text {
+    font-size: 0.76rem;
+}
+
+.activity-page .form-label {
+    color: var(--muted-text);
+    font-weight: 700;
+}
+
+.activity-page .form-control,
+.activity-page .form-select,
+.activity-page .input-group-text {
+    min-height: 40px;
+    border-color: var(--border);
+}
+
+.activity-page .form-control:focus,
+.activity-page .form-select:focus {
+    border-color: #b9b5ff;
+    box-shadow: 0 0 0 0.2rem rgba(108, 99, 255, 0.12);
+}
+
+.activity-page .btn-outline-secondary {
+    --bs-btn-color: var(--muted-text);
+    --bs-btn-border-color: var(--border);
+    --bs-btn-hover-color: var(--primary-purple);
+    --bs-btn-hover-bg: #f8f7ff;
+    --bs-btn-hover-border-color: #d8d5ff;
+}
+
+.activity-card {
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.activity-card:hover {
+    transform: translateY(-3px);
+    border-color: #d8d5ff !important;
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08) !important;
+}
+
+.activity-card .card-body { padding: 20px; }
+
+.activity-card h6 {
+    color: var(--dark-text);
+    font-size: 0.82rem;
+    font-weight: 800;
+    line-height: 1.35;
+}
+
+.activity-card-title {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+}
+
+.activity-card:focus-within {
+    outline: 2px solid var(--primary-purple);
+    outline-offset: 2px;
+}
+
+.pictograma-box img,
+.activity-pictogram-option img {
+    width: 36px;
+    height: 36px;
+    object-fit: contain;
+}
+
+.activity-pictogram-option .pictograma-picker {
+    width: 96px;
+    min-height: 70px;
+    height: auto;
+    padding: 6px;
+    text-align: center;
+    overflow-wrap: anywhere;
+    font-size: 0.72rem;
+}
+
+.activity-pictogram-option input:checked + .pictograma-picker {
+    background: #f1f0ff;
+    border-color: var(--primary-purple);
+}
+
+.activity-pictogram-option input:focus-visible + .pictograma-picker {
+    outline: 2px solid var(--primary-purple);
+    outline-offset: 2px;
+}
+
+.activity-card .text-muted {
+    color: var(--muted-text) !important;
+    font-size: 0.68rem !important;
+    line-height: 1.5;
+}
+
+.pictograma-box {
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border: 1px solid #e5e2ff;
+    border-radius: 14px;
+    background: #f4f3ff;
+    font-size: 1.55rem;
+    line-height: 1;
+}
+
+.badge-categoria {
+    padding: 5px 8px;
+    border-radius: 20px;
+    background: #eeecff;
+    color: #655fc4;
+    font-size: 0.6rem;
+    font-weight: 700;
+}
+
+.activity-card.border-dashed {
+    min-height: 144px;
+    border: 2px dashed #d8d5ff !important;
+    background: #fbfaff !important;
+    color: var(--primary-purple);
+}
+
+.activity-card.border-dashed:hover {
+    border-color: var(--primary-purple) !important;
+    background: #f5f3ff !important;
+}
+
+.activity-card.border-dashed .text-primary { color: var(--primary-purple) !important; }
+.activity-card.border-dashed .text-muted { font-size: 0.76rem !important; font-weight: 700; }
+
+/* Modales de actividades */
+#modalActividad .modal-content,
+#modalVerActividad .modal-content {
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 24px 60px rgba(15, 23, 42, 0.16);
+}
+
+#modalActividad .modal-header,
+#modalVerActividad .modal-header {
+    padding: 19px 24px;
+    border-bottom: 1px solid var(--border);
+    background: #faf9ff;
+}
+
+#modalActividad .modal-title,
+#modalVerActividad .modal-title {
+    color: var(--dark-text);
+    font-size: 0.95rem;
+    font-weight: 800;
+}
+
+#modalActividad .modal-title i,
+#modalVerActividad .modal-title i { color: var(--primary-purple); }
+
+#modalActividad .btn-close,
+#modalVerActividad .btn-close {
+    width: 0.75rem;
+    height: 0.75rem;
+    opacity: 0.55;
+}
+
+#modalActividad .modal-body,
+#modalVerActividad .modal-body { padding: 24px; }
+
+#modalActividad h6.text-primary,
+#modalVerActividad h6.text-primary {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--primary-purple) !important;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.45px;
+    text-transform: uppercase;
+}
+
+#modalActividad h6.text-primary::before,
+#modalVerActividad h6.text-primary::before {
+    width: 7px;
+    height: 7px;
+    flex-shrink: 0;
+    content: '';
+    border-radius: 50%;
+    background: var(--primary-purple);
+}
+
+#modalActividad .form-label {
+    margin-bottom: 6px;
+    color: var(--muted-text);
+    font-size: 0.7rem;
+    font-weight: 700;
+}
+
+#modalActividad .form-control,
+#modalActividad .form-select,
+#modalActividad .input-group-text {
+    min-height: 42px;
+    border-color: var(--border);
+    border-radius: 9px;
+    color: var(--dark-text);
+    font-size: 0.78rem;
+}
+
+#modalActividad .input-group .form-control { border-radius: 9px 0 0 9px; }
+#modalActividad .input-group .input-group-text { border-radius: 0 9px 9px 0; }
+
+#modalActividad .form-control:focus,
+#modalActividad .form-select:focus {
+    border-color: #b9b5ff;
+    box-shadow: 0 0 0 0.2rem rgba(108, 99, 255, 0.12);
+}
+
+.pictograma-picker {
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    background: #fff;
+    font-size: 1.25rem;
+    transition: all 0.2s ease;
+}
+
+.pictograma-picker:hover,
+.pictograma-picker.selected {
+    border-color: var(--primary-purple);
+    background: #f1f0ff;
+    box-shadow: 0 0 0 3px rgba(108, 99, 255, 0.1);
+}
+
+#modalActividad a.small {
+    color: var(--primary-purple);
+    font-size: 0.7rem;
+    font-weight: 700;
+}
+
+#modalVerActividad .modal-body > p {
+    color: var(--muted-text) !important;
+    font-size: 0.76rem;
+    line-height: 1.6;
+}
+
+#modalVerActividad .list-group {
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+}
+
+#modalVerActividad .list-group-item {
+    padding: 12px 14px;
+    border-color: var(--border);
+    color: var(--dark-text);
+    font-size: 0.72rem;
+}
+
+#modalVerActividad .list-group-item .badge {
+    color: var(--muted-text) !important;
+    font-size: 0.62rem;
+    font-weight: 700;
+}
+
+#modalActividad .modal-footer,
+#modalVerActividad .modal-footer {
+    padding: 16px 24px;
+    border-top: 1px solid var(--border);
+    background: #fafbfc;
+}
+
+#modalActividad .btn,
+#modalVerActividad .btn {
+    border-radius: 9px;
+    font-size: 0.76rem;
+    font-weight: 700;
+}
+
+#modalActividad .btn-primary,
+#modalVerActividad .btn-primary {
+    --bs-btn-bg: var(--primary-purple);
+    --bs-btn-border-color: var(--primary-purple);
+    --bs-btn-hover-bg: var(--primary-purple-dark);
+    --bs-btn-hover-border-color: var(--primary-purple-dark);
+}
+
+#modalActividad .btn-outline-secondary,
+#modalVerActividad .btn-outline-secondary {
+    --bs-btn-color: var(--muted-text);
+    --bs-btn-border-color: var(--border);
+    --bs-btn-hover-color: var(--primary-purple);
+    --bs-btn-hover-bg: #f8f7ff;
+    --bs-btn-hover-border-color: #d8d5ff;
+}
+
+@media (max-width: 575.98px) {
+    .activity-page .card-body { padding: 16px; }
+
+    #modalActividad .modal-header,
+    #modalVerActividad .modal-header,
+    #modalActividad .modal-body,
+    #modalVerActividad .modal-body,
+    #modalActividad .modal-footer,
+    #modalVerActividad .modal-footer {
+        padding-right: 18px;
+        padding-left: 18px;
+    }
+}

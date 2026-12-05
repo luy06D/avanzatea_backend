@@ -1,0 +1,196 @@
+/* Componentes exclusivos del módulo Seguimiento */
+.tracking-page .card {
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: none !important;
+}
+
+.tracking-page .card-stat { position: relative; }
+.tracking-page .card-stat .card-body { padding: 20px; }
+.tracking-page .card-stat .text-muted {
+    color: var(--muted-text) !important;
+    font-size: 0.7rem !important;
+    font-weight: 600;
+}
+.tracking-page .card-stat .fs-3 {
+    margin-top: 5px;
+    color: var(--dark-text);
+    font-size: 1.45rem !important;
+}
+.tracking-page .card-stat::before {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 4px;
+    content: '';
+}
+.tracking-page .card-stat.blue::before { background: #4b83d4; }
+.tracking-page .card-stat.green::before { background: #3d9398; }
+.tracking-page .card-stat.yellow::before { background: #e69a35; }
+.tracking-page .card-stat.red::before { background: #e05b71; }
+
+.tracking-page .card-body { padding: 20px; }
+.tracking-page .form-label,
+.tracking-page .form-control,
+.tracking-page .form-select,
+.tracking-page .input-group-text { font-size: 0.76rem; }
+.tracking-page .form-label { color: var(--muted-text); font-weight: 700; }
+.tracking-page .form-control,
+.tracking-page .form-select,
+.tracking-page .input-group-text { min-height: 40px; border-color: var(--border); }
+.tracking-page .input-group-text { border-radius: 9px 0 0 9px; color: #94a3b8; }
+.tracking-page .input-group .form-control { border-radius: 0 9px 9px 0; }
+.tracking-page .form-control:focus,
+.tracking-page .form-select:focus {
+    border-color: #b9b5ff;
+    box-shadow: 0 0 0 0.2rem rgba(108, 99, 255, 0.12);
+}
+
+.tracking-page .btn-outline-secondary,
+#modalSeguimientoPaciente .btn-outline-secondary {
+    --bs-btn-color: var(--muted-text);
+    --bs-btn-border-color: var(--border);
+    --bs-btn-hover-color: var(--primary-purple);
+    --bs-btn-hover-bg: #f8f7ff;
+    --bs-btn-hover-border-color: #d8d5ff;
+    border-radius: 9px;
+    font-size: 0.76rem;
+    font-weight: 700;
+}
+.tracking-page .btn-outline-primary {
+    --bs-btn-color: var(--primary-purple);
+    --bs-btn-border-color: #d8d5ff;
+    --bs-btn-hover-bg: var(--primary-purple);
+    --bs-btn-hover-border-color: var(--primary-purple);
+    border-radius: 8px;
+    font-size: 0.7rem;
+    font-weight: 700;
+}
+
+.tracking-page .table {
+    margin: 0;
+    color: var(--dark-text);
+    font-size: 0.76rem;
+}
+.tracking-page .table > :not(caption) > * > * { padding: 15px 16px; border-color: #f0f2f5; }
+.tracking-page .table thead th {
+    color: var(--muted-text);
+    background: #fafbfc;
+    font-size: 0.65rem;
+    font-weight: 800;
+    letter-spacing: 0.35px;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+.tracking-page .table-hover > tbody > tr:hover > * { --bs-table-bg-state: #faf9ff; }
+.tracking-page .row-clickable { cursor: pointer; }
+.tracking-page .avatar-circle,
+#modalSeguimientoPaciente .avatar-circle {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 11px;
+    background: #eeecff;
+    color: var(--primary-purple);
+    font-size: 0.68rem;
+    font-weight: 800;
+}
+.tracking-page .progress-thin,
+#modalSeguimientoPaciente .progress-thin {
+    height: 7px;
+    overflow: hidden;
+    background: #eef0f4;
+    border-radius: 50px;
+}
+.tracking-page .mini-progress,
+#modalSeguimientoPaciente .mini-progress { width: 90px; }
+.tracking-page .progress-bar,
+#modalSeguimientoPaciente .progress-bar { border-radius: inherit; }
+.tracking-page .card-footer { padding: 13px 20px; border-color: var(--border); font-size: 0.72rem; }
+
+/* Modal de detalle */
+#modalSeguimientoPaciente .modal-content {
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 24px 60px rgba(15, 23, 42, 0.16);
+}
+#modalSeguimientoPaciente .modal-header {
+    padding: 19px 24px;
+    border-bottom: 1px solid var(--border);
+    background: #faf9ff;
+}
+#modalSeguimientoPaciente .modal-title { color: var(--dark-text); font-size: 0.95rem; font-weight: 800; }
+#modalSeguimientoPaciente .modal-header .text-muted,
+#modalSeguimientoPaciente .modal-body .text-muted { color: var(--muted-text) !important; font-size: 0.7rem; }
+#modalSeguimientoPaciente .btn-close { width: 0.75rem; height: 0.75rem; opacity: 0.55; }
+#modalSeguimientoPaciente .modal-body { padding: 24px; }
+#modalSeguimientoPaciente .modal-body .card {
+    border: 1px solid var(--border) !important;
+    border-radius: 12px;
+    background: #fafbfc !important;
+}
+#modalSeguimientoPaciente .modal-body .card-body { padding: 16px; }
+#modalSeguimientoPaciente .modal-body .fw-bold { color: var(--dark-text); font-size: 0.8rem; }
+#modalSeguimientoPaciente .avatar-circle.lg { width: 44px; height: 44px; border-radius: 13px; font-size: 0.8rem; }
+
+#modalSeguimientoPaciente .nav-tabs { border-color: var(--border); }
+#modalSeguimientoPaciente .nav-tabs .nav-link {
+    padding: 9px 14px;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    color: var(--muted-text);
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+#modalSeguimientoPaciente .nav-tabs .nav-link.active {
+    border-bottom-color: var(--primary-purple);
+    background: transparent;
+    color: var(--primary-purple);
+}
+#modalSeguimientoPaciente .table { color: var(--dark-text); font-size: 0.73rem; }
+#modalSeguimientoPaciente .table > :not(caption) > * > * { padding: 12px 10px; border-color: #f0f2f5; }
+#modalSeguimientoPaciente .table thead th {
+    color: var(--muted-text);
+    background: #fafbfc;
+    font-size: 0.62rem;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+}
+#modalSeguimientoPaciente .trend-bars { height: 28px; display: flex; align-items: end; gap: 3px; }
+#modalSeguimientoPaciente .trend-bars .bar {
+    width: 5px;
+    min-height: 4px;
+    border-radius: 4px 4px 0 0;
+    background: var(--primary-teal);
+}
+#modalSeguimientoPaciente .list-group { overflow: hidden; border: 1px solid var(--border); border-radius: 11px; }
+#modalSeguimientoPaciente .list-group-item { padding: 12px 14px; border-color: var(--border); color: var(--dark-text); }
+#modalSeguimientoPaciente .pictograma-mini {
+    width: 34px;
+    height: 34px;
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    border-radius: 9px;
+    background: #f4f3ff;
+    font-size: 1rem;
+}
+#modalSeguimientoPaciente .badge { padding: 5px 8px; border-radius: 20px; font-size: 0.6rem; font-weight: 700; }
+#modalSeguimientoPaciente .apoyo-independiente { color: #347a7d; background: #e6f5f5; }
+#modalSeguimientoPaciente .apoyo-verbal { color: #655fc4; background: #eeecff; }
+#modalSeguimientoPaciente .apoyo-visual { color: #b7791f; background: #fff2df; }
+#modalSeguimientoPaciente .apoyo-fisico { color: #b84d61; background: #fff0f3; }
+#modalSeguimientoPaciente .modal-footer { padding: 16px 24px; border-top: 1px solid var(--border); background: #fafbfc; }
+#modalSeguimientoPaciente .modal-footer .btn { border-radius: 9px; font-size: 0.76rem; font-weight: 700; }
+
+@media (max-width: 575.98px) {
+    .tracking-page .card-body { padding: 16px; }
+    .tracking-page .table > :not(caption) > * > * { padding: 13px 14px; }
+    #modalSeguimientoPaciente .modal-header,
+    #modalSeguimientoPaciente .modal-body,
+    #modalSeguimientoPaciente .modal-footer { padding-right: 18px; padding-left: 18px; }
+}

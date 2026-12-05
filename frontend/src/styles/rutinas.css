@@ -1,0 +1,245 @@
+/* Componentes exclusivos del módulo Rutinas */
+.routine-card {
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.routine-card:hover {
+    transform: translateY(-3px);
+    border-color: #d8d5ff !important;
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08) !important;
+}
+
+.routine-card .card-body { padding: 21px; }
+
+.routine-card h6 {
+    color: var(--dark-text);
+    font-size: 0.82rem;
+    font-weight: 800;
+    line-height: 1.35;
+}
+
+.routine-card .text-muted {
+    color: var(--muted-text) !important;
+    font-size: 0.68rem;
+}
+
+.routine-icon {
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 13px;
+    color: white;
+    font-size: 1rem;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+}
+
+.routine-card .badge {
+    padding: 5px 8px;
+    border-radius: 20px;
+    font-size: 0.6rem;
+    font-weight: 700;
+}
+
+.routine-card .progress-thin {
+    height: 7px;
+    overflow: hidden;
+    background: #eef0f4;
+    border-radius: 50px;
+}
+
+.routine-card .progress-bar { border-radius: inherit; }
+.routine-card .badge-sensorial { color: #347a7d; background: #e6f5f5; }
+.routine-card .badge-refuerzo { color: #655fc4; background: #eeecff; }
+
+.routine-card.border-dashed {
+    min-height: 190px;
+    border: 2px dashed #d8d5ff !important;
+    background: #fbfaff !important;
+    color: var(--primary-purple);
+}
+
+.routine-card.border-dashed:hover {
+    border-color: var(--primary-purple) !important;
+    background: #f5f3ff !important;
+}
+
+.routine-card.border-dashed .text-primary { color: var(--primary-purple) !important; }
+
+.routine-card.border-dashed .text-muted {
+    font-size: 0.76rem;
+    font-weight: 700;
+}
+
+/* Modales del módulo Rutinas */
+#modalRutina .modal-content,
+#modalVerRutina .modal-content {
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 24px 60px rgba(15, 23, 42, 0.16);
+}
+
+#modalRutina .modal-header,
+#modalVerRutina .modal-header {
+    padding: 19px 24px;
+    border-bottom: 1px solid var(--border);
+    background: #faf9ff;
+}
+
+#modalRutina .modal-title,
+#modalVerRutina .modal-title {
+    color: var(--dark-text);
+    font-size: 0.95rem;
+    font-weight: 800;
+}
+
+#modalRutina .modal-title i {
+    color: var(--primary-purple);
+}
+
+#modalRutina .modal-header .text-muted,
+#modalVerRutina .modal-header .text-muted {
+    color: var(--muted-text) !important;
+    font-size: 0.68rem;
+}
+
+#modalRutina .btn-close,
+#modalVerRutina .btn-close {
+    width: 0.75rem;
+    height: 0.75rem;
+    opacity: 0.55;
+}
+
+#modalRutina .modal-body { padding: 24px; }
+#modalVerRutina .modal-body { min-height: 120px; padding: 22px 24px; }
+
+#modalRutina h6.text-primary {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 2px;
+    color: var(--primary-purple) !important;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.45px;
+    text-transform: uppercase;
+}
+
+#modalRutina h6.text-primary::before {
+    width: 7px;
+    height: 7px;
+    flex-shrink: 0;
+    content: '';
+    border-radius: 50%;
+    background: var(--primary-purple);
+}
+
+#modalRutina .form-label {
+    margin-bottom: 6px;
+    color: var(--muted-text);
+    font-size: 0.7rem;
+    font-weight: 700;
+}
+
+#modalRutina .form-control,
+#modalRutina .form-select {
+    min-height: 42px;
+    border-color: var(--border);
+    border-radius: 9px;
+    color: var(--dark-text);
+    font-size: 0.78rem;
+}
+
+#modalRutina .form-control-sm,
+#modalRutina .form-select-sm {
+    min-height: 34px;
+    font-size: 0.68rem;
+}
+
+#modalRutina .form-control::placeholder { color: #a6b0bf; }
+
+#modalRutina .form-control:focus,
+#modalRutina .form-select:focus {
+    border-color: #b9b5ff;
+    box-shadow: 0 0 0 0.2rem rgba(108, 99, 255, 0.12);
+}
+
+#modalRutina .list-group {
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+}
+
+#modalRutina .list-group-item {
+    padding: 12px;
+    border-color: var(--border);
+    background: #fff;
+}
+
+#modalRutina .list-group-item .text-muted { color: #a6b0bf !important; }
+
+#modalRutina .list-group-item .badge {
+    background: #eeecff !important;
+    color: var(--primary-purple);
+    font-size: 0.66rem;
+}
+
+#modalRutina .modal-footer,
+#modalVerRutina .modal-footer {
+    padding: 16px 24px;
+    border-top: 1px solid var(--border);
+    background: #fafbfc;
+}
+
+#modalRutina .btn,
+#modalVerRutina .btn {
+    border-radius: 9px;
+    font-size: 0.76rem;
+    font-weight: 700;
+}
+
+#modalRutina .btn-primary,
+#modalVerRutina .btn-primary {
+    --bs-btn-bg: var(--primary-purple);
+    --bs-btn-border-color: var(--primary-purple);
+    --bs-btn-hover-bg: var(--primary-purple-dark);
+    --bs-btn-hover-border-color: var(--primary-purple-dark);
+}
+
+#modalRutina .btn-outline-secondary,
+#modalVerRutina .btn-outline-secondary {
+    --bs-btn-color: var(--muted-text);
+    --bs-btn-border-color: var(--border);
+    --bs-btn-hover-color: var(--primary-purple);
+    --bs-btn-hover-bg: #f8f7ff;
+    --bs-btn-hover-border-color: #d8d5ff;
+}
+
+#modalRutina .btn-outline-primary,
+#modalVerRutina .btn-outline-primary {
+    --bs-btn-color: var(--primary-purple);
+    --bs-btn-border-color: #d8d5ff;
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: var(--primary-purple);
+    --bs-btn-hover-border-color: var(--primary-purple);
+}
+
+@media (max-width: 575.98px) {
+    #modalRutina .modal-header,
+    #modalVerRutina .modal-header,
+    #modalRutina .modal-body,
+    #modalVerRutina .modal-body,
+    #modalRutina .modal-footer,
+    #modalVerRutina .modal-footer {
+        padding-right: 18px;
+        padding-left: 18px;
+    }
+
+    #modalRutina .modal-footer,
+    #modalVerRutina .modal-footer {
+        gap: 8px;
+    }
+}
